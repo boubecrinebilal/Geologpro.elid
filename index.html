@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoLog Pro — Situation de Foration + Programme de Recherche — Boubecrine Elid</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+html,body{margin:0;padding:0;font-family:'Poppins',sans-serif;background:#dbeafe;min-height:100vh;color:#0047CC}
+.paper{max-width:1180px;margin:0 auto;padding:18px 8px 40px;width:100%}
+.top-title{text-align:center;color:#0047CC;font-weight:800;font-size:1.15rem;margin-bottom:8px}
+.top-switch{display:flex;justify-content:center;gap:8px;margin:6px 0 12px;flex-wrap:wrap;background:#fff;padding:10px;border-radius:100px;box-shadow:0 10px 24px rgba(0,0,0,.10)}
+.top-switch button{border:none;padding:11px 18px;border-radius:100px;font-weight:700;font-size:.82rem;cursor:pointer;white-space:nowrap}
+.top-switch button.tool{background:#0047CC;color:#fff}
+.top-switch button.syncbtn{background:#0a7a42;color:#fff}
+.top-switch button.editbtn{background:#2a7f6e;color:#fff}
+.top-switch button.lockbtn{background:#9a3a2e;color:#fff}
+.top-switch button.changepass{background:#8b6b2c;color:#fff;border:2px solid #f59e0b}
+.view-banner{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;background:#fff7e0;border:2px solid #f59e0b;border-radius:100px;padding:8px 14px;margin:0 auto 12px;max-width:760px;font-weight:700;font-size:.78rem;color:#92400e;text-align:center}
+.view-banner.editing{background:#dcfce7;border-color:#22c55e;color:#166534}
+.view-banner.owner{background:#fef3c7;border-color:#d97706;color:#92400e}
+.net-bar{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border-radius:100px;padding:7px 14px;margin:0 auto 12px;max-width:760px;font-weight:700;font-size:.78rem;color:#0047CC}
+.net-bar.online{background:#dcfce7;border:2px solid #22c55e}
+.net-bar.offline{background:#fee2e2;border:2px solid #ef4444}
+.dot{width:10px;height:10px;border-radius:50%;background:#22c55e;display:inline-block}
+.dot.off{background:#ef4444}
+.zoom-bar{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;background:#fff;border-radius:100px;padding:6px 10px;margin:0 auto 12px;max-width:760px}
+.zoom-bar b{font-size:.72rem;color:#0047CC}.zoom-bar button{border:none;width:30px;height:30px;border-radius:50%;font-weight:700;cursor:pointer;background:#1e466e;color:#fff}
+.zoom-bar button.gold{background:#d4a017}.zoom-bar button.green{background:#2a7f6e}
+.zoom-bar input[type=range]{width:110px}.zoom-label{font-size:.72rem;font-weight:700;color:#0047CC;min-width:42px;text-align:center}
+.bg-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;padding:10px 12px;background:#f1f5f9;border-bottom:2px solid #dbe4ef}
+.bg-bar b{font-size:.78rem;color:#0047CC}
+.bg-bar button{border:2px solid #cbd5e1;width:32px;height:32px;border-radius:50%;cursor:pointer}
+.bg-bar button.active{outline:3px solid #1e40af;transform:scale(1.15)}
+.bg-bar input[type=color]{width:40px;height:32px;border:none;border-radius:8px;cursor:pointer;padding:0;background:none}
+.card{background:#ffffff;border-radius:20px;box-shadow:0 18px 36px rgba(15,42,68,.18);overflow:hidden;margin-bottom:22px;width:100%;border:3px solid #111}
+.card-head{padding:14px 20px;background:#fff;border-bottom:3px solid #0047CC;display:flex;align-items:center;justify-content:flex-start;gap:12px;flex-wrap:nowrap}
+.head-left{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.logo-wrap{width:52px;height:52px;border-radius:50%;overflow:hidden;border:2.5px solid #1e3a5f;background:#fff;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.logo-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.logo-wrap span{font-size:1.4rem}
+.card-title{margin:0;color:#0047CC;font-weight:800;font-size:1.35rem;white-space:nowrap}
+.date-pill{display:flex;align-items:center;gap:6px;font-size:.85rem;font-weight:700;color:#0047CC;background:#fff;padding:8px 14px;border-radius:100px;border:2px solid #dbe4ef;white-space:nowrap;flex-shrink:0}
+.date-pill input{border:none;font-weight:700;color:#0047CC;outline:none;background:transparent;max-width:140px}
+.direction-box{margin:14px 10px 0;padding:18px 10px 12px;background:#fff;border:3px solid #0047CC;border-radius:16px;page-break-inside:avoid;position:relative;overflow:hidden}
+.direction-title{font-weight:700;color:#0047CC;font-size:.95rem;margin-bottom:12px;text-align:center;text-decoration:underline;white-space:nowrap}
+.obj-small{position:absolute;top:6px;right:8px;display:flex;align-items:center;gap:4px;font-size:.60rem;font-weight:700;color:#0047CC;background:#f0f5ff;border:1.5px solid #0047CC;border-radius:100px;padding:2px 6px;white-space:nowrap;z-index:2}
+.obj-small input{border:none;background:transparent;font-weight:800;color:#0047CC;font-size:.62rem;width:44px;outline:none;text-align:center}
+.direction-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 8px;width:100%}
+.dir-field{display:flex;align-items:center;gap:5px;font-size:.72rem;font-weight:700;color:#0047CC;white-space:nowrap;min-width:0;overflow:hidden}
+.dir-field label{white-space:nowrap;min-width:0;flex-shrink:0;font-size:.66rem;text-align:right;max-width:78px;overflow:hidden;text-overflow:ellipsis}
+.dir-field input{flex:1;min-width:0;width:100%;max-width:100%;border:2px solid #dbe4ef;border-radius:10px;padding:8px 6px;font-size:.76rem;font-weight:600;outline:none;background:#fff;color:#0047CC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dir-field.full{grid-column:1/-1}
+.dir-field.full label{min-width:0;max-width:110px;font-size:.66rem}
+.dir-field.full input{font-size:.76rem}
+.situation-bar{padding:12px 18px;background:#fff;border-bottom:3px solid #0047CC;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap;margin-top:12px}
+.situation-bar h2{margin:0;color:#0047CC;font-weight:700;font-size:1.25rem;white-space:nowrap}
+.badge{font-size:.62rem;font-weight:700;padding:5px 10px;border-radius:100px;background:#dcfce7;border:1px solid #22c55e;white-space:nowrap}
+.table-wrap{padding:12px 6px 8px;overflow-x:visible}
+.table-wrap table{width:100%;min-width:0!important;table-layout:fixed;border-collapse:collapse;background:#fff;border:2px solid #0047CC}
+th,td{border:1.5px solid #0047CC;padding:6px 2px;text-align:center;font-size:.72rem;vertical-align:middle}
+th{background:#0047CC;color:#fff;font-weight:700;font-size:.60rem;line-height:1.2;white-space:normal;word-break:break-word;padding:7px 2px}
+td{background:#fff;font-weight:700;color:#0047CC;line-height:1.25}
+td.machine-cell{background:#eef4ff}
+td.forage-cell{background:#fff7e0}
+td.geologist-cell{background:#fff3e0}
+td.quality-cell{background:#fff}
+td.obs-cell{background:#f3fbe9;font-size:.70rem;text-align:center}
+td[contenteditable="true"]:focus{background:#ffeaa7;outline:2px solid #f1c40f}
+.scroll-cell{display:block;min-height:24px;line-height:1.25;white-space:normal;word-break:break-word;overflow:visible;font-weight:700;font-size:.72rem;padding:2px 1px}
+td.machine-cell .scroll-cell,td.forage-cell .scroll-cell,td.geologist-cell .scroll-cell{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;height:auto!important;min-height:24px!important;word-break:break-word!important}
+td.obs-cell .scroll-cell{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;height:auto!important;min-height:24px!important}
+.table-wrap table colgroup col:nth-child(1){width:14%}
+.table-wrap table colgroup col:nth-child(2){width:13%}
+.table-wrap table colgroup col:nth-child(3){width:13%}
+.table-wrap table colgroup col:nth-child(4){width:9%}
+.table-wrap table colgroup col:nth-child(5){width:9%}
+.table-wrap table colgroup col:nth-child(6){width:7%}
+.table-wrap table colgroup col:nth-child(7){width:10%}
+.table-wrap table colgroup col:nth-child(8){width:8%}
+.table-wrap table colgroup col:nth-child(9){width:17%}
+.controls{margin-top:12px;display:flex;justify-content:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:0 4px 14px;scrollbar-width:none}
+.controls button{border:none;padding:10px 13px;border-radius:100px;font-weight:700;font-size:.78rem;color:#fff;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.controls button.add{background:#0047CC}.controls button.delete{background:#9a3a2e}.controls button.save{background:#2a7f6e}.controls button.reset{background:#8b6b2c}.controls button.restore{background:#7c3aed}.controls button.sync{background:#0a7a42}
+.controls button:disabled{opacity:.4;cursor:not-allowed}
+.toast-message{position:fixed;bottom:20px;right:20px;background:#0f2c48;color:#fff;padding:12px 20px;border-radius:100px;font-weight:700;z-index:99999;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
+.brand-footer{text-align:center;padding:11px 10px;font-size:.78rem;color:#1e6b8a;font-weight:600;border-top:3px solid #0047CC;background:#fff;white-space:normal}
+#editLock{position:fixed;inset:0;z-index:100000;background:rgba(10,31,56,.75);display:none;align-items:center;justify-content:center;padding:16px}
+.edit-box{background:#fff;width:100%;max-width:360px;border-radius:24px;padding:26px 22px;text-align:center}
+.edit-box h2{margin:8px 0 4px;color:#0047CC}
+.edit-box p{margin:0 0 14px;color:#64748b;font-size:.82rem;font-weight:600}
+.edit-box input{width:100%;padding:13px 14px;border:2.5px solid #dbe4ef;border-radius:14px;font-size:1rem;font-weight:700;text-align:center;outline:none;margin-bottom:8px;color:#0047CC}
+.edit-box .btn-row{display:flex;gap:8px;margin-top:12px}
+.edit-box .btn-row button{flex:1;border:none;padding:12px;border-radius:14px;font-weight:700;cursor:pointer}
+.edit-box .btn-row button.unlock{background:#0a1f38;color:#fff}
+.edit-box .btn-row button.cancel{background:#e2e8f0;color:#334155}
+.edit-err{color:#dc2626;font-size:.8rem;font-weight:700;margin-top:10px;min-height:18px}
+#changePassBox{position:fixed;inset:0;z-index:100001;background:rgba(10,31,56,.75);display:none;align-items:center;justify-content:center;padding:16px}
+@media print{
+@page{size:A3 landscape;margin:6mm}
+html,body{background:#fff!important}
+.paper{padding:0!important;max-width:100%!important;width:100%!important}
+.top-switch,.zoom-bar,.net-bar,.controls,.toast-message,.bg-bar,.view-banner,#editLock,#changePassBox,.top-title{display:none!important}
+.card{border:3px solid #111!important;overflow:visible!important;box-shadow:none!important}
+.card-head{background:#fff!important;border-bottom:3px solid #0047CC!important}
+.direction-box{display:block!important;background:#fff!important;border:3px solid #0047CC!important;border-radius:16px!important;margin:14px!important;overflow:hidden!important}
+.obj-small{display:flex!important}
+.direction-grid{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px 8px!important}
+.dir-field.full{grid-column:1/-1!important}
+.situation-bar{display:flex!important;flex-wrap:nowrap!important;justify-content:space-between!important;border-bottom:3px solid #0047CC!important}
+.table-wrap{overflow:visible!important}
+.table-wrap table{width:100%!important;border:2px solid #0047CC!important;table-layout:fixed!important}
+th{background:#0047CC!important;color:#fff!important;white-space:normal!important;word-break:break-word!important}
+td{white-space:normal!important;word-break:break-word!important}
+td.obs-cell{background:#f3fbe9!important}
+.date-pill{display:flex!important;white-space:nowrap!important}
+.brand-footer{display:block!important}
+}
+
+.top-switch button.pg{background:#e8efff;color:#0047CC;border:2px solid #0047CC}
+.top-switch button.pg.active{background:#0047CC;color:#fff}
+#tableR{table-layout:fixed}
+#tableR colgroup col:nth-child(1){width:19%}
+#tableR colgroup col:nth-child(2){width:15%}
+#tableR colgroup col:nth-child(n+3){width:11%}
+#tableR th{font-size:.68rem;padding:8px 2px}
+#tableR th.grp{font-size:.74rem;background:#0a3aa8}
+#tableR td.dom-cell{background:#eef4ff;text-align:left;padding-left:8px}
+#tableR td.type-cell{background:#fff7e0}
+#tableR td.rp-cell{background:#f3fbe9}
+#tableR tfoot td{background:#eef4ff;font-size:.82rem;font-weight:800;padding:8px 2px}
+.rcell,.rcalc{display:block;min-height:24px;line-height:1.25;font-weight:700;font-size:.78rem;padding:2px 1px;word-break:break-word}
+.rcalc{color:#d32f2f}
+.rcalc.ok{color:#0047CC}
+.rcell:focus{background:#ffeaa7;outline:2px solid #f1c40f}
+@media print{
+body.print-all .card{display:block!important;break-after:page;page-break-after:always}
+}
+.comment-line{display:flex;align-items:stretch;width:100%;border:2px solid #0047CC;border-top:none;background:#fff}
+.comment-line label{flex:0 0 14%;background:#0047CC;color:#fff;font-weight:700;font-size:.68rem;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px 2px;line-height:1.2}
+.comment-line textarea{flex:1;min-width:0;border:none;outline:none;resize:vertical;min-height:44px;padding:8px 10px;font-family:inherit;font-size:.78rem;font-weight:600;color:#0047CC;background:#f3fbe9;line-height:1.35}
+.comment-line textarea:focus{background:#ffeaa7}
+
+.soc-head{text-align:center;font-weight:800;font-size:.82rem;color:#0047CC;line-height:1.45;padding:4px 8px}
+.log-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:6px 12px;flex-wrap:wrap}
+.dept-box{border:2px solid #0047CC;border-radius:10px;padding:8px 12px;font-size:.76rem;font-weight:700;color:#0047CC;line-height:1.5;background:#f8fbff}
+.page-box{display:flex;align-items:center;gap:6px;font-weight:700;color:#0047CC;font-size:.8rem}
+.page-box input{width:54px;border:2px solid #0047CC;border-radius:8px;padding:4px;text-align:center;font-weight:700;color:#0047CC}
+.log-title{text-align:center;font-size:1.35rem;font-weight:800;color:#0047CC;letter-spacing:1px;margin:6px 0}
+.log-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;padding:6px 12px}
+.lf-row{display:flex;align-items:center;border:2px solid #0047CC;border-radius:8px;overflow:hidden;background:#fff}
+.lf-row label{flex:0 0 36%;background:#eef4ff;color:#0047CC;font-weight:700;font-size:.74rem;padding:7px 8px}
+.lf-row input{flex:1;min-width:0;border:none;outline:none;padding:6px 8px;font-family:inherit;font-weight:600;font-size:.8rem;color:#0047CC;background:#f3fbe9}
+.lf-row input:focus{background:#ffeaa7}
+#tableL{table-layout:fixed}
+#tableL colgroup col:nth-child(1){width:34%}
+#tableL colgroup col:nth-child(2){width:12%}
+#tableL colgroup col:nth-child(3){width:9%}
+#tableL colgroup col:nth-child(4){width:9%}
+#tableL colgroup col:nth-child(5){width:17%}
+#tableL colgroup col:nth-child(6){width:19%}
+#tableL th{font-size:.7rem;padding:8px 2px}
+#tableL td.photo-cell{background:#f8fbff;padding:4px;vertical-align:middle}
+.photo-box{min-height:120px;display:flex;align-items:center;justify-content:center;color:#64748b;font-weight:700;font-size:.78rem;cursor:pointer;text-align:center}
+.photo-box img{max-width:100%;max-height:460px;object-fit:contain;border-radius:6px;display:block}
+.lcell{display:block;min-height:26px;line-height:1.3;font-weight:700;font-size:.78rem;padding:3px 2px;word-break:break-word}
+.lcell:focus{background:#ffeaa7;outline:2px solid #f1c40f}
+@media(max-width:700px){.log-grid{grid-template-columns:1fr}}
+.controls{justify-content:safe center}
+.top-switch button{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .12s}
+.top-switch button.pg.pgc{background:#fff;color:var(--bc);border:2px solid var(--bc)}
+.top-switch button.pg.pgc.active{background:var(--bc);color:#fff}
+.top-switch button.tc{background:var(--bc);color:#fff}
+.top-switch button.editbtn{background:#4338ca;color:#fff}
+.top-switch button.lockbtn{background:#9a3a2e;color:#fff}
+.kpi-b{padding:6px 8px 10px}
+.rb-t{width:100%;border-collapse:collapse;table-layout:fixed;margin:4px 0 6px;border:2px solid #0047CC;background:#fff}
+.rb-t th,.rb-t td{border:1.5px solid #334155;padding:2px;text-align:center;font-size:.74rem}
+.rb-t th{background:#eef4ff;color:#0047CC;font-size:.72rem}
+.rb-t caption{caption-side:top;font-weight:800;color:#c0392b;font-size:.9rem;padding:4px}
+.rb-t td.al{text-align:left;padding-left:4px;background:#eef4ff}
+.rb-t .lcell{font-size:.74rem;min-height:22px}
+.kb{display:flex;gap:6px;justify-content:flex-end;margin-bottom:10px}
+.kbtn{border:none;border-radius:100px;padding:5px 12px;font-weight:700;color:#fff;background:#0047CC;font-size:.74rem;cursor:pointer}
+.kbtn.x{background:#c0392b}
+.kbtn:disabled{opacity:.4}
+@media print{.kb{display:none!important}}
+.fi-sel{padding:8px 12px 0}.fi-sel select{width:100%;padding:7px;border-radius:10px;border:2px solid #0047CC;font-weight:700;color:#0047CC;background:#fff}
+.fi-card{margin:10px 12px;background:#fff;border-radius:26px;box-shadow:0 10px 30px rgba(0,0,0,.18);overflow:hidden;border:1px solid #cbd5e1}
+.fi-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px}
+#fiN{font-size:1.5rem;font-weight:900;color:#0a3a8a;min-width:90px}
+#fiD{border:2px solid #94a3b8;border-radius:20px;padding:6px 10px;font-weight:700;color:#1e3a5f;background:#eef4ff;font-family:inherit}
+.fi-p{display:flex;align-items:center;gap:4px;border:2px solid #0a6fa0;border-radius:20px;padding:4px 12px;background:#eef4ff;font-weight:700;color:#0a3a8a}
+.fi-p .lcell{display:inline-block;min-width:44px;border-bottom:2px dashed #0a6fa0;font-size:1.05rem}
+.fi-media{background:linear-gradient(135deg,#2a7fb0,#1d4670);color:#fff;text-align:center;padding:20px 10px;border-top:4px solid #0a3a8a}
+.fi-ph{cursor:pointer}.fi-ph .ic{display:block;margin:0 auto 10px;width:120px;background:#fff;border-radius:40px;font-size:3rem;padding:8px}
+.fi-ph b{font-size:1.2rem;display:block}.fi-ph small{opacity:.9}
+.fi-media video,.fi-media img{max-width:100%;max-height:300px;border-radius:14px}
+.fi-act{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.fbtn{border:none;border-radius:100px;padding:10px 18px;font-weight:800;font-size:.9rem;cursor:pointer;background:#fff;color:#0a3a8a;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.fbtn.r{background:#e11d48;color:#fff}.fbtn:disabled{opacity:.5}
+.fi-t{width:calc(100% - 24px);margin:12px;border-collapse:collapse;table-layout:fixed;border-radius:12px;overflow:hidden}
+.fi-t th{background:#1f4670;color:#fff;padding:8px 2px;font-size:.95rem}.fi-t th small{font-weight:400;opacity:.85}.fi-t th.tc{background:#8b3a2e}
+.fi-t td{background:#fffdf0;border:1px solid #cbd5e1;text-align:center;padding:6px 2px}.fi-t td.tc{background:#fbe9e7}
+.fi-t .lcell{text-align:center;font-size:.9rem}
+.fi-q{margin:0 12px 10px;display:flex;align-items:center;justify-content:center;gap:8px;border:3px solid #0a6fa0;border-radius:22px;background:#eef4ff;padding:10px;font-weight:800;color:#0a3a8a}
+.fi-q .lcell{min-width:80px;border:2px dashed #0a6fa0;border-radius:14px;text-align:center;background:#fff}
+.fi-g{display:flex;justify-content:flex-end;align-items:center;gap:6px;padding:8px 14px 14px;color:#64748b;font-weight:600}
+.fi-g .lcell{color:#0a3a8a;border-bottom:2px dashed #0a6fa0;min-width:120px}
+.fi-fab{display:flex;gap:18px;justify-content:center;padding:6px 0 16px}
+.fi-fab .fbtn{width:66px;height:66px;border-radius:50%;font-size:1.7rem;color:#fff;padding:0}
+.fbtn.a{background:#2a7f6e}.fbtn.d{background:#8b3a2e}.fbtn.s{background:#1f4670}
+@media print{.fi-fab,.fi-act,.fi-sel{display:none!important}}
+.top-switch button.dragging{transform:scale(1.1);box-shadow:0 8px 18px rgba(0,0,0,.35);z-index:5;opacity:.92}
+.nav-hint{text-align:center;font-size:.66rem;color:#64748b;font-weight:600;margin:-6px 0 10px}
+.nav-hint a{color:#0047CC;cursor:pointer;text-decoration:underline}
+#cardST{margin-bottom:0;border-bottom:none;border-bottom-left-radius:0;border-bottom-right-radius:0}
+#cardPR{border-top:none;border-top-left-radius:0;border-top-right-radius:0}
+#cardPR .card-head,#cardPR>div:nth-child(2),#cardPR .bg-bar{display:none}
+#cardPR .direction-box{display:none!important}
+@media print{.nav-hint{display:none!important}#cardST{break-after:page;page-break-after:always}}
+
+.meet-box{margin:10px 12px;border:2px solid #0047CC;border-radius:14px;background:#fff;overflow:hidden}
+.meet-title{background:#0047CC;color:#fff;font-weight:800;font-size:.8rem;text-align:center;padding:6px}
+.meet-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px}
+.mf label,.mpres label{display:block;font-size:.68rem;font-weight:800;color:#0047CC;margin-bottom:3px}
+.mrow{display:flex;gap:4px;align-items:center}
+.mrow input[type=time]{width:100%;min-width:0;border:2px solid #0047CC;border-radius:8px;padding:5px 4px;font-weight:800;font-size:.85rem;color:#0047CC;background:#f3fbe9;font-family:inherit}
+.mnow{border:none;background:#e8efff;border-radius:8px;padding:5px 6px;cursor:pointer;font-size:.9rem}
+.mdur{border:2px solid #0a7a42;border-radius:8px;background:#dcfce7;color:#0a7a42;font-weight:800;font-size:.85rem;text-align:center;padding:6px 2px}
+.mpres{padding:8px}.pres-box{margin:0;border-radius:0;border-left:none;border-right:none;border-top:none}
+#meetPres{display:block;min-height:44px;border:2px solid #0047CC;border-radius:8px;background:#f3fbe9;padding:6px 8px;font-weight:700;font-size:.85rem;line-height:1.5;word-spacing:4px;color:#0047CC;word-break:break-word}
+#meetPres:empty::before{content:attr(data-ph);color:#94a3b8;font-weight:600}
+#meetPres:focus{background:#ffeaa7;outline:2px solid #f1c40f}
+@media(max-width:420px){.meet-grid{grid-template-columns:1fr 1fr}.meet-grid .mf:nth-child(3){grid-column:1/-1}}
+@media print{.mnow{display:none!important}#meetPres:empty::before{content:""}}
+
+#tablePC .lcell{font-size:.66rem;letter-spacing:-.2px}#tablePC colgroup col:nth-child(1){width:17%}#tablePC colgroup col:nth-child(2){width:23%}#tablePC colgroup col:nth-child(3){width:20%}#tablePC colgroup col:nth-child(4){width:21%}#tablePC colgroup col:nth-child(5){width:19%}
+@media(max-width:560px){.card-head{padding:10px 10px;gap:8px}.card-title{font-size:1rem;white-space:normal;line-height:1.2}.logo-wrap{width:44px;height:44px}.logo2-wrap{height:44px;min-width:44px;max-width:90px}}
+
+.logo2-wrap{height:52px;min-width:52px;max-width:130px;margin-left:auto;border:2px dashed #1e3a5f;border-radius:10px;overflow:hidden;background:#fff;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.logo2-wrap img{max-height:100%;max-width:100%;object-fit:contain;display:none}
+.logo2-wrap span{font-size:1.2rem}
+.refcell{display:inline-block;min-width:60px;padding:0 4px;border-radius:4px}
+.refcell[contenteditable=true]{background:#fff7e0;outline:1px dashed #f59e0b}
+.sx{overflow-x:auto;padding:12px 6px 8px}
+#tableAS{width:100%;min-width:640px;table-layout:fixed;border-collapse:collapse;background:#fff;border:2px solid #0047CC}
+#tableAS th{font-size:.58rem;padding:7px 1px}
+#tableAS td.tl,#tableAS td.al{text-align:left;padding-left:4px}
+#tableAS tbody td:first-child{background:#eef4ff}
+#tableAS tfoot td{background:#eef4ff;font-weight:800}
+#tableAS colgroup col:nth-child(1){width:16%}
+#tableAS colgroup col:nth-child(n+2){width:9.3%}
+#tablePC colgroup col:nth-child(1){width:20%}#tablePC colgroup col:nth-child(2){width:24%}#tablePC colgroup col:nth-child(3){width:18%}#tablePC colgroup col:nth-child(4){width:18%}#tablePC colgroup col:nth-child(5){width:20%}
+#tablePB colgroup col:nth-child(1){width:36%}#tablePB colgroup col:nth-child(2){width:32%}#tablePB colgroup col:nth-child(3){width:32%}
+#tablePC,#tablePB{table-layout:fixed}
+#tablePC th,#tablePB th{font-size:.7rem;padding:8px 2px}
+#tablePC td.al,#tablePB td.al{text-align:left;padding-left:6px}
+@media print{.mini-ctl{display:none!important}.sx{overflow:visible!important}#tableAS{min-width:0!important}.logo2-wrap{border:none!important}.logo2-ph{display:none!important}.refcell{outline:none!important;background:none!important}}
+
+#cardACT .ind-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:6px 12px;color:#0047CC;font-weight:800;font-size:.8rem}
+#cardACT .ind{display:inline-flex;align-items:center;gap:4px;border:2px solid #0047CC;border-radius:8px;background:#eef4ff;padding:3px 8px}
+#cardACT .ind .lcell{display:inline-block;min-width:34px;min-height:20px;text-align:center;background:#f3fbe9;border-radius:4px;color:#c0392b}
+#cardACT .sec-title{text-align:center;font-weight:800;font-size:1rem;color:#c0392b;margin:12px 0 2px}
+#cardACT table{table-layout:fixed}
+#cardACT th{font-size:.7rem;padding:8px 2px}
+#cardACT td.al{text-align:left;padding-left:6px}
+#cardACT td.nn{background:#eef4ff;width:8%}
+#tableAD colgroup col:nth-child(1),#tableAH colgroup col:nth-child(1){width:8%}
+#tableAD colgroup col:nth-child(2){width:48%}#tableAD colgroup col:nth-child(3){width:26%}#tableAD colgroup col:nth-child(4){width:18%}
+#tableAH colgroup col:nth-child(2){width:76%}#tableAH colgroup col:nth-child(3){width:16%}
+.tgl{font-size:1.25rem;min-height:28px;line-height:28px;cursor:pointer;user-select:none;-webkit-user-select:none}
+.tgl:empty::before{content:"⬜";opacity:.35}
+@media print{.tgl:empty::before{content:""}}
+#tableAE colgroup col:nth-child(1){width:18%}#tableAE colgroup col:nth-child(2){width:24%}#tableAE colgroup col:nth-child(3),#tableAE colgroup col:nth-child(4){width:14%}#tableAE colgroup col:nth-child(5){width:30%}
+.mini-ctl{display:flex;gap:6px;justify-content:center;padding:4px}
+.mini-ctl button{border:none;border-radius:8px;padding:5px 12px;font-weight:700;font-size:.72rem;cursor:pointer;background:#0a7a42;color:#fff}
+.mini-ctl button.del{background:#9a3a2e}
+.mini-ctl button:disabled{opacity:.4;cursor:not-allowed}
+
+
+
+</style>
+</head>
+<body>
+<div id="editLock" style="display:none"><div class="edit-box"><div style="font-size:2.5rem">🔒</div><h2>Sign in</h2><p>Sign in to sync and edit.<br>Accounts are managed by the owner.</p><input type="email" id="editEmail" placeholder="email" autocomplete="username"><input type="password" id="editInput" placeholder="••••••••" autocomplete="current-password"><div class="btn-row"><button class="cancel" onclick="closeEditLock()">Cancel</button><button class="unlock" onclick="unlockEdit()">🔓 Sign in</button></div><div class="edit-err" id="editErr"></div></div></div>
+<div id="changePassBox"><div class="edit-box"><div style="font-size:2.5rem">👑🔑</div><h2>Manage users</h2><p>Add, remove or reset users in Cloud Console → Authentication → Users.</p><div class="btn-row"><button class="cancel" onclick="closeChangePass()">Close</button></div></div></div>
+<div class="paper">
+<div class="top-title">🌍 GeoLogPro by Boubecrine Elid</div>
+<div class="top-switch">
+<button class="pg pgc active" id="pgBtn1" style="--bc:#0047CC" onclick="showPage(1)">🏗️ Situation & Recherche</button><button class="pg pgc" id="pgBtn6" style="--bc:#be185d" onclick="showPage(6)">🎥 Video/Photo</button><button class="pg pgc" id="pgBtn2" style="--bc:#ea580c" onclick="showPage(2)">🛠️ Actions</button><button class="pg pgc" id="pgBtn7" style="--bc:#65a30d" onclick="showPage(7)">🛡️ Sécurité & Amélioration</button><button class="pg pgc" id="pgBtn3" style="--bc:#0891b2" onclick="showPage(3)">💧 Essai & Surveillance</button><button class="pg pgc" id="pgBtn4" style="--bc:#dc2626" onclick="showPage(4)">🔥 Points Chauds & Bloquants</button><button class="pg pgc" id="pgBtn5" style="--bc:#0d9488" onclick="showPage(5)">📊 KPI</button><button class="tool tc" id="bPrint" style="--bc:#7c3aed" onclick="printPage()">🖨️ Print Page</button><button class="tool tc" id="bPrintAll" style="--bc:#5b21b6" onclick="printAll()">🖨️ Print All</button><button class="tool tc" id="bExport" style="--bc:#0284c7" onclick="exportJSON()">⬇️ Export JSON</button><button class="tool tc" id="bImport" style="--bc:#d97706" onclick="importJSON()">⬆️ Import JSON</button><button class="tool tc" id="bCopy" style="--bc:#db2777" onclick="copyAllLink()">🔗 Copy Link</button><button class="syncbtn tc" id="bSync" style="--bc:#15803d" onclick="manualSyncF()">🔄 Sync Online</button><button class="editbtn" id="editToggleBtn" onclick="toggleEdit()">🔓 Unlock to Edit</button><button class="changepass" id="changePassBtn" onclick="openChangePass()" style="display:none">👑🔑 Change Lock</button>
+</div>
+<div class="nav-hint">✋ Souris : glisser un bouton • Tactile : appui long puis glisser, pour changer l'ordre • <a id="navReset">↺ ordre initial</a></div>
+<div class="view-banner" id="viewBanner">👀 VIEW MODE (local) • 🔒 Sign in to sync and edit</div>
+<div class="net-bar offline" id="netBar"><span class="dot off" id="netDot"></span><span id="netText">📴 Checking Cloud...</span></div>
+<div class="zoom-bar"><b>🔍 Zoom:</b><button onclick="zoomAll(-0.1)">Z-</button><span class="zoom-label" id="zoomLabel">100%</span><button onclick="zoomAll(0.1)">Z+</button><button class="green" onclick="zoomFit()">Fit</button><input type="range" id="zoomSlider" min="50" max="180" value="100" oninput="setZoom(this.value/100)"></div>
+<div class="card" id="cardST">
+<div class="card-head"><div class="head-left"><div class="logo-wrap" id="logoWrap"><span id="logoPlaceholder">🌍</span><img id="logoImg" style="display:none"></div><h1 class="card-title">🌍 GeoLogPro by Boubecrine Elid</h1></div><div class="logo2-wrap" onclick="pickLogo2()" title="Image"><span class="logo2-ph">🖼️</span><img class="logo2-img" alt=""></div></div>
+<div style="text-align:center;padding:4px"><span class="badge">🌐 ONLINE + OFFLINE</span></div>
+<div class="bg-bar"><b>🎨 Background:</b>
+<button onclick="tryEditBg('#ffffff')" style="background:#ffffff" data-bg="#ffffff"></button>
+<button onclick="tryEditBg('#eff6ff')" style="background:#eff6ff" data-bg="#eff6ff"></button>
+<button onclick="tryEditBg('#dbeafe')" style="background:#dbeafe" data-bg="#dbeafe"></button>
+<button onclick="tryEditBg('#fefce8')" style="background:#fefce8" data-bg="#fefce8"></button>
+<button onclick="tryEditBg('#fdf2f8')" style="background:#fdf2f8" data-bg="#fdf2f8"></button>
+<button onclick="tryEditBg('#f0fdf4')" style="background:#f0fdf4" data-bg="#f0fdf4"></button>
+<button onclick="tryEditBg('#fff7ed')" style="background:#fff7ed" data-bg="#fff7ed"></button>
+<input type="color" id="stBgPicker" value="#ffffff" oninput="tryEditBg(this.value)">
+<span style="font-size:.68rem;color:#64748b;font-weight:600">🔒 Need Unlock to change</span>
+</div>
+<div class="direction-box">
+<div class="obj-small">Obj: <input id="metaObj" value="15.5MT"></div>
+<div class="direction-title">🏛️ DIRECTION — VALIDATION</div><div class="direction-grid">
+<div class="dir-field"><label>Direction :</label><input id="metaDirection" value="DED"></div>
+<div class="dir-field"><label>Chef de Département :</label><input id="metaChefDept" value="DRG"></div>
+<div class="dir-field"><label>Chef Service :</label><input id="metaChefService" value="314"></div>
+<div class="dir-field"><label>Hydrogéologue :</label><input id="metaHydrogeologue" value="24190)24191/18836/18856"></div>
+<div class="dir-field full"><label>Zones des activités :</label><input id="metaZones" value="Lehmammi+guelb delime+guelb rehien+Tarif-sery"></div>
+</div></div>
+<div class="situation-bar"><h2>📊 SITUATION DE FORATION</h2><div class="date-pill">📅 Date : <input type="date" id="pompageDateInputF" value="2026-11-28"></div></div>
+<div class="meet-box"><div class="meet-title">⏱️ RÉUNION — SITUATION</div>
+<div class="meet-grid">
+<div class="mf"><label>🟢 Début</label><div class="mrow"><input type="time" id="meetStart"><button type="button" class="mnow" id="meetNowS" title="Maintenant">🕐</button></div></div>
+<div class="mf"><label>🔴 Fin</label><div class="mrow"><input type="time" id="meetEnd"><button type="button" class="mnow" id="meetNowE" title="Maintenant">🕐</button></div></div>
+<div class="mf"><label>⏳ Durée</label><div class="mdur" id="meetDur">—</div></div>
+</div>
+
+</div>
+<div class="table-wrap"><table><colgroup><col><col><col><col><col><col><col><col><col></colgroup><thead><tr><th>🏗️<br>MACHINES</th><th>⛏️<br>FORAGE</th><th>👷<br>GEOLOGIST</th><th>📏<br>PROF. (m)</th><th>✅<br>RÉAL. (m)</th><th>⚡<br>AE</th><th>⭐<br>QUALITY</th><th>📊<br>Q (m³/h)</th><th>📝<br>OBSERVATION</th></tr></thead><tbody id="tableBodyF">
+<tr><td class="machine-cell"><div class="scroll-cell">Schramm1</div></td><td class="forage-cell"><div class="scroll-cell">GDOE7</div></td><td class="geologist-cell"><div class="scroll-cell">Kane</div></td><td><div class="scroll-cell">115</div></td><td><div class="scroll-cell">0</div></td><td><div class="scroll-cell">61m</div></td><td class="quality-cell"><div class="scroll-cell">Neant</div></td><td><div class="scroll-cell">15</div></td><td class="obs-cell"><div class="scroll-cell">Le sondeur ne répond pas</div></td></tr>
+<tr><td class="machine-cell"><div class="scroll-cell">Schramm2</div></td><td class="forage-cell"><div class="scroll-cell">HAMOE22</div></td><td class="geologist-cell"><div class="scroll-cell">Boubecrine</div></td><td><div class="scroll-cell">54.4</div></td><td><div class="scroll-cell">0</div></td><td><div class="scroll-cell">50</div></td><td class="quality-cell"><div class="scroll-cell">Neant</div></td><td><div class="scroll-cell">0</div></td><td class="obs-cell"><div class="scroll-cell">Pénétrer le ciments</div></td></tr>
+<tr><td class="machine-cell"><div class="scroll-cell">R50N°1</div></td><td class="forage-cell"><div class="scroll-cell">V33</div></td><td class="geologist-cell"><div class="scroll-cell">Ahmed</div></td><td><div class="scroll-cell">0</div></td><td><div class="scroll-cell">0</div></td><td><div class="scroll-cell">0</div></td><td class="quality-cell"><div class="scroll-cell">Neant</div></td><td><div class="scroll-cell">8</div></td><td class="obs-cell"><div class="scroll-cell">Répechage en cours</div></td></tr>
+<tr><td class="machine-cell"><div class="scroll-cell">R50N°2</div></td><td class="forage-cell"><div class="scroll-cell">HAMOP28</div></td><td class="geologist-cell"><div class="scroll-cell">Greibiz</div></td><td><div class="scroll-cell">7</div></td><td><div class="scroll-cell">7</div></td><td><div class="scroll-cell">0</div></td><td class="quality-cell"><div class="scroll-cell">Neant</div></td><td><div class="scroll-cell">0</div></td><td class="obs-cell"><div class="scroll-cell">Cimenté</div></td></tr>
+<tr><td class="machine-cell"><div class="scroll-cell">RC</div></td><td class="forage-cell"><div class="scroll-cell">NO38</div></td><td class="geologist-cell"><div class="scroll-cell">Mohamed</div></td><td><div class="scroll-cell">48</div></td><td><div class="scroll-cell">48</div></td><td><div class="scroll-cell">0</div></td><td class="quality-cell"><div class="scroll-cell">Neant</div></td><td><div class="scroll-cell">0</div></td><td class="obs-cell"><div class="scroll-cell">RAS</div></td></tr>
+</tbody></table>
+<div class="comment-line"><label>💬<br>COMMENTAIRE</label><textarea id="commentF" rows="2" placeholder="Écrire un commentaire ici..."></textarea></div>
+
+<div class="controls"><button class="add" id="addRowBtnF">➕ Ajouter</button><button class="delete" id="deleteRowBtnF">🗑️ Supprimer</button><button class="save" id="saveTableBtnF">💾 Sauvegarder</button><button class="restore" onclick="restoreLastGood()">♻️ Restore Last Good</button><button class="reset" id="resetTableBtnF">🔄 Réinitialiser</button><button class="sync" onclick="forceSyncF()">💾 Save Local</button></div>
+</div><div class="brand-footer">🌍 GeoLogPro by Boubecrine Elid • Snim • <span class="refcell" data-k="ref1">Réf : PP/ 310-313/003 Version 4</span></div></div>
+<div class="card" id="cardPR" style="display:none">
+<div class="card-head"><div class="head-left"><div class="logo-wrap" id="logoWrapR" onclick="document.getElementById('logoWrap').click()"><span id="logoPlaceholderR">🌍</span><img id="logoImgR" style="display:none"></div><h1 class="card-title">🌍 GeoLogPro by Boubecrine Elid</h1></div><div class="logo2-wrap" onclick="pickLogo2()" title="Image"><span class="logo2-ph">🖼️</span><img class="logo2-img" alt=""></div></div>
+<div style="text-align:center;padding:4px"><span class="badge">🌐 ONLINE + OFFLINE</span></div>
+<div class="bg-bar"><b>🎨 Background:</b>
+<button onclick="tryEditBg('#ffffff')" style="background:#ffffff" data-bg="#ffffff"></button>
+<button onclick="tryEditBg('#eff6ff')" style="background:#eff6ff" data-bg="#eff6ff"></button>
+<button onclick="tryEditBg('#dbeafe')" style="background:#dbeafe" data-bg="#dbeafe"></button>
+<button onclick="tryEditBg('#fefce8')" style="background:#fefce8" data-bg="#fefce8"></button>
+<button onclick="tryEditBg('#fdf2f8')" style="background:#fdf2f8" data-bg="#fdf2f8"></button>
+<button onclick="tryEditBg('#f0fdf4')" style="background:#f0fdf4" data-bg="#f0fdf4"></button>
+<button onclick="tryEditBg('#fff7ed')" style="background:#fff7ed" data-bg="#fff7ed"></button>
+<input type="color" value="#ffffff" oninput="tryEditBg(this.value)">
+<span style="font-size:.68rem;color:#64748b;font-weight:600">🔒 Need Unlock to change</span>
+</div>
+<div class="direction-box">
+<div class="obj-small">Obj: <input id="metaObjR" value="15.5MT"></div>
+<div class="direction-title">🏛️ DIRECTION — VALIDATION</div><div class="direction-grid">
+<div class="dir-field"><label>Direction :</label><input id="metaDirectionR" value="DED"></div><div class="dir-field"><label>Chef de Département :</label><input id="metaChefDeptR" value="DRG"></div><div class="dir-field"><label>Chef Service :</label><input id="metaChefServiceR" value="314"></div><div class="dir-field"><label>Hydrogéologue :</label><input id="metaHydrogeologueR" value="24190)24191/18836/18856"></div><div class="dir-field full"><label>Zones des activités :</label><input id="metaZonesR" value="Lehmammi+guelb delime+guelb rehien+Tarif-sery"></div>
+</div></div>
+<div class="situation-bar"><h2>📊 PROGRAMME DE RECHERCHE</h2><div class="date-pill">📅 Date : <input type="date" id="researchDateInput" value="2026-12-08"></div></div>
+<div class="table-wrap"><table id="tableR"><colgroup><col><col><col><col><col><col><col><col></colgroup>
+<thead><tr><th rowspan="2">DOMAINE</th><th rowspan="2">TYPE DE<br>FORATION</th><th class="grp" colspan="3">MENSUELLE</th><th class="grp" colspan="3">ANNUELLE</th></tr>
+<tr><th>PRÉVISION</th><th>RÉALISATION</th><th>R/P (%)</th><th>PRÉVISION</th><th>RÉALISATION</th><th>R/P (%)</th></tr></thead>
+<tbody id="tableBodyR"></tbody>
+<tfoot><tr><td colspan="2">TOTAL</td><td id="rt-pm">0</td><td id="rt-rm">0</td><td id="rt-rpm" class="rcalc">—</td><td id="rt-pa">0</td><td id="rt-ra">0</td><td id="rt-rpa" class="rcalc">—</td></tr></tfoot></table>
+<div class="comment-line"><label>💬<br>COMMENTAIRE</label><textarea id="commentR" rows="2" placeholder="Écrire un commentaire ici..."></textarea></div>
+<div class="meet-box pres-box"><div class="meet-title">👥 PRÉSENTS</div><div class="mpres"><label>👥 Présents (matricules) : <b id="meetCount">0</b></label><div class="lcell" id="meetPres" data-k="meetpres" data-ph="Ex : 23024 23019 24190 24191 …"></div></div></div>
+<div class="controls"><button class="add" id="addRowBtnR">➕ Ajouter</button><button class="delete" id="deleteRowBtnR">🗑️ Supprimer</button><button class="save" id="saveTableBtnR">💾 Sauvegarder</button><button class="restore" onclick="restoreLastGood()">♻️ Restore Last Good</button><button class="reset" id="resetTableBtnR">🔄 Réinitialiser</button><button class="sync" onclick="forceSyncF()">💾 Save Local</button></div>
+</div>
+<div class="brand-footer">🌍 GeoLogPro by Boubecrine Elid • Snim • <span class="refcell" data-k="ref2">Réf : PP/ 310-313/003 Version 4</span></div>
+</div>
+
+<div class="card" id="cardACT" style="display:none">
+<div class="card-head"><div class="head-left"><div class="logo-wrap" onclick="document.getElementById('logoWrap').click()"><span id="logoPlaceholderA">🌍</span><img id="logoImgA" style="display:none"></div><h1 class="card-title">🌍 GeoLogPro by Boubecrine Elid</h1></div><div class="logo2-wrap" onclick="pickLogo2()" title="Image"><span class="logo2-ph">🖼️</span><img class="logo2-img" alt=""></div></div>
+<div style="text-align:center;padding:4px"><span class="badge">🌐 ONLINE + OFFLINE</span></div>
+<div class="situation-bar"><h2>🛠️ ACTIONS QUOTIDIENNES</h2></div><div class="ind-bar"><span class="ind">J : <div class="lcell" data-k="dj"></div></span><span class="ind">M : <div class="lcell" data-k="dm"></div></span><span class="ind">A : <div class="lcell" data-k="da"></div></span></div><div class="table-wrap"><table id="tableAD"><colgroup><col><col><col><col></colgroup><thead><tr><th>N</th><th>ACTION</th><th>RESP</th><th>FAIT</th></tr></thead><tbody id="tableBodyAD"></tbody></table><div class="mini-ctl"><button class="add" id="addRowBtnAD">➕ Ajouter</button><button class="del" id="deleteRowBtnAD">🗑️ Supprimer</button></div></div>
+<div class="situation-bar"><h2>📅 ACTIONS HEBDOMADAIRES</h2></div><div class="ind-bar"><span class="ind">M : <div class="lcell" data-k="hm"></div></span></div><div class="table-wrap"><table id="tableAH"><colgroup><col><col><col></colgroup><thead><tr><th>N</th><th>ACTION</th><th>FAIT</th></tr></thead><tbody id="tableBodyAH"></tbody></table><div class="mini-ctl"><button class="add" id="addRowBtnAH">➕ Ajouter</button><button class="del" id="deleteRowBtnAH">🗑️ Supprimer</button></div></div>
+<div class="comment-line"><label>💬<br>COMMENTAIRE</label><textarea id="commentA" rows="2" placeholder="Écrire un commentaire ici..."></textarea></div><div class="controls"><button class="save" id="saveTableBtnA">💾 Sauvegarder</button><button class="restore" onclick="restoreLastGood()">♻️ Restore Last Good</button><button class="reset" id="resetTableBtnA">🔄 Réinitialiser</button><button class="sync" onclick="forceSyncF()">💾 Save Local</button></div><div class="brand-footer">🌍 GeoLogPro by Boubecrine Elid • Snim • <span class="refcell" data-k="ref3">Réf : … Version …</span></div></div>
+<div class="card" id="cardPOMP" style="display:none">
+<div class="card-head"><div class="head-left"><div class="logo-wrap" onclick="document.getElementById('logoWrap').click()"><span id="logoPlaceholderP">🌍</span><img id="logoImgP" style="display:none"></div><h1 class="card-title">🌍 GeoLogPro by Boubecrine Elid</h1></div><div class="logo2-wrap" onclick="pickLogo2()" title="Image"><span class="logo2-ph">🖼️</span><img class="logo2-img" alt=""></div></div>
+<div style="text-align:center;padding:4px"><span class="badge">🌐 ONLINE + OFFLINE</span></div>
+<div class="direction-box">
+<div class="obj-small">Obj: <input id="metaObjP" value="15.5MT"></div>
+<div class="direction-title">🏛️ DIRECTION — VALIDATION</div><div class="direction-grid">
+<div class="dir-field"><label>Direction :</label><input id="metaDirectionP" value="DED"></div>
+<div class="dir-field"><label>Chef de Département :</label><input id="metaChefDeptP" value="DRG"></div>
+<div class="dir-field"><label>Chef Service :</label><input id="metaChefServiceP" value="314"></div>
+<div class="dir-field"><label>Hydrogéologue :</label><input id="metaHydrogeologueP" value="24190)24191/18836/18856"></div>
+<div class="dir-field full"><label>Zones des activités :</label><input id="metaZonesP" value="Lehmammi+guelb delime+guelb rehien+Tarif-sery"></div>
+</div></div>
+<div class="situation-bar"><h2>💧 ESSAI DE POMPAGE</h2></div><div class="table-wrap"><table id="tableAE"><colgroup><col><col><col><col><col></colgroup><thead><tr><th>FORAGE</th><th>PHASE</th><th>DÉBIT</th><th>RABATTEMENT</th><th>OBSERVATIONS</th></tr></thead><tbody id="tableBodyAE"></tbody></table><div class="mini-ctl"><button class="add" id="addRowBtnAE">➕ Ajouter</button><button class="del" id="deleteRowBtnAE">🗑️ Supprimer</button></div></div>
+<div class="situation-bar"><h2>👁️ SURVEILLANCE DE FORAGES</h2></div><div class="sx"><table id="tableAS"><colgroup><col><col><col><col><col><col><col><col><col><col></colgroup><thead><tr><th></th><th>FORAGES</th><th>SUR-<br>EXPLOITÉS</th><th>COMPTEUR</th><th>BOUCHAGE</th><th>DÉNOYAGE</th><th>ROBINET</th><th>ALERTE<br>DÉBIT</th><th>ALERTE<br>NIVEAU</th><th>ALERTE<br>SALINITÉ</th></tr></thead><tbody id="tableBodyAS"></tbody><tfoot><tr><td class="tl">TOTAL (M)</td><td><div class="rcalc" data-t="f">0</div></td><td><div class="rcalc" data-t="su">0</div></td><td><div class="rcalc" data-t="co">0</div></td><td><div class="rcalc" data-t="bo">0</div></td><td><div class="rcalc" data-t="de">0</div></td><td><div class="rcalc" data-t="ro">0</div></td><td><div class="rcalc" data-t="ad">0</div></td><td><div class="rcalc" data-t="an">0</div></td><td><div class="rcalc" data-t="as">0</div></td></tr><tr><td class="tl">M-1</td><td><div class="lcell" data-m="f"></div></td><td><div class="lcell" data-m="su"></div></td><td><div class="lcell" data-m="co"></div></td><td><div class="lcell" data-m="bo"></div></td><td><div class="lcell" data-m="de"></div></td><td><div class="lcell" data-m="ro"></div></td><td><div class="lcell" data-m="ad"></div></td><td><div class="lcell" data-m="an"></div></td><td><div class="lcell" data-m="as"></div></td></tr></tfoot></table></div><div class="mini-ctl"><button class="add" id="addRowBtnAS">➕ Ajouter</button><button class="del" id="deleteRowBtnAS">🗑️ Supprimer</button></div>
+<div class="comment-line"><label>💬<br>COMMENTAIRE</label><textarea id="commentP" rows="2" placeholder="Écrire un commentaire ici..."></textarea></div><div class="controls"><button class="save" id="saveTableBtnP">💾 Sauvegarder</button><button class="restore" onclick="restoreLastGood()">♻️ Restore Last Good</button><button class="reset" id="resetTableBtnP">🔄 Réinitialiser</button><button class="sync" onclick="forceSyncF()">💾 Save Local</button></div><div class="brand-footer">🌍 GeoLogPro by Boubecrine Elid • Snim • <span class="refcell" data-k="ref4">Réf : … Version …</span></div></div>
+<div class="card" id="cardPT" style="display:none">
+<div class="card-head"><div class="head-left"><div class="logo-wrap" onclick="document.getElementById('logoWrap').click()"><span id="logoPlaceholderT">🌍</span><img id="logoImgT" style="display:none"></div><h1 class="card-title">🌍 GeoLogPro by Boubecrine Elid</h1></div><div class="logo2-wrap" onclick="pickLogo2()" title="Image"><span class="logo2-ph">🖼️</span><img class="logo2-img" alt=""></div></div>
+<div style="text-align:center;padding:4px"><span class="badge">🌐 ONLINE + OFFLINE</span></div>
+<div class="situation-bar"><h2>🔥 POINTS CHAUDS</h2></div><div class="table-wrap"><table id="tablePC"><colgroup><col><col><col><col><col></colgroup><thead><tr><th>POINT</th><th>ACTION</th><th>RESP</th><th>ÉCHÉANCE</th><th>STATUT</th></tr></thead><tbody id="tableBodyPC"></tbody></table><div class="mini-ctl"><button class="add" id="addRowBtnPC">➕ Ajouter</button><button class="del" id="deleteRowBtnPC">🗑️ Supprimer</button></div></div>
+<div class="situation-bar"><h2>⛔ POINTS BLOQUANTS</h2></div><div class="table-wrap"><table id="tablePB"><colgroup><col><col><col></colgroup><thead><tr><th>POINT</th><th>IMPACTS</th><th>RÉSOLUTION</th></tr></thead><tbody id="tableBodyPB"></tbody></table><div class="mini-ctl"><button class="add" id="addRowBtnPB">➕ Ajouter</button><button class="del" id="deleteRowBtnPB">🗑️ Supprimer</button></div></div>
+<div class="comment-line"><label>💬<br>COMMENTAIRE</label><textarea id="commentT" rows="2" placeholder="Écrire un commentaire ici..."></textarea></div><div class="controls"><button class="save" id="saveTableBtnT">💾 Sauvegarder</button><button class="restore" onclick="restoreLastGood()">♻️ Restore Last Good</button><button class="reset" id="resetTableBtnT">🔄 Réinitialiser</button><button class="sync" onclick="forceSyncF()">💾 Save Local</button></div><div class="brand-footer">🌍 GeoLogPro by Boubecrine Elid • Snim • <span class="refcell" data-k="ref5">Réf : … Version …</span></div></div>
+</div>
+<div class="card" id="cardSA" style="display:none">
+<div class="situation-bar"><h2>🛡️ SÉCURITÉ, ENVIRONNEMENT & AMÉLIORATION</h2></div>
+<div class="kpi-b" id="saBody"></div>
+<div class="brand-footer">🌍 GeoLogPro by Boubecrine Elid • Snim • <span class="refcell" data-k="ref6">Réf : PP/ 310-313/003 Version 4</span></div>
+</div>
+<div class="card" id="cardFI" style="display:none">
+<div class="fi-sel"><select id="fiSel"></select></div>
+<div class="fi-card">
+<div class="fi-head"><div class="lcell" id="fiN"></div><input type="date" id="fiD"><div class="fi-p">📏 Prof.: <div class="lcell" id="fiP"></div></div></div>
+<div class="fi-media"><div class="fi-ph" id="fiPh"><span class="ic">🎥</span><b>Tap to Record Video</b><small>Camera / Gallery opens automatically</small></div><video id="fiVid" controls playsinline style="display:none"></video><img id="fiImg" alt="" style="display:none">
+<div class="fi-act"><button type="button" class="fplay fbtn" id="fiPlay">▶ Start Video</button></div>
+<div class="fi-act"><button type="button" class="fbtn r" id="fiRec">🎥 Record Video</button><button type="button" class="fbtn" id="fiPho">📷 Take Photo</button></div></div>
+<table class="fi-t"><tr><th>TDS<br><small>ppt</small></th><th>EC<br><small>mS</small></th><th>PH<br><small>pH</small></th><th class="tc">T°<br><small>°C</small></th><th>Observation</th></tr>
+<tr><td><div class="lcell" id="fiTds"></div></td><td><div class="lcell" id="fiEc"></div></td><td><div class="lcell" id="fiPh2"></div></td><td class="tc"><div class="lcell" id="fiT"></div></td><td><div class="lcell" id="fiO"></div></td></tr></table>
+<div class="fi-q">💧 Débit Q : <div class="lcell" id="fiQ"></div> m3/h</div>
+<div class="fi-g">👷 Géologue : <div class="lcell" id="fiG"></div></div>
+</div>
+<div class="fi-fab"><button type="button" class="fbtn a" id="fiA" title="Ajouter">A</button><button type="button" class="fbtn d" id="fiDel" title="Supprimer">D</button><button type="button" class="fbtn s" id="fiS" title="Sauvegarder">S</button></div>
+<input type="file" id="fiInV" accept="video/*" capture="environment" style="display:none"><input type="file" id="fiInP" accept="image/*" capture="environment" style="display:none">
+</div>
+<div class="card" id="cardKPI" style="display:none">
+<div class="situation-bar"><h2>📊 KPI</h2><div class="date-pill">📅 Date : <input type="date" id="kpiDate" value="2026-12-18"></div></div>
+<div class="kpi-b" id="kpiBody"></div>
+<div class="brand-footer">🌍 GeoLogPro by Boubecrine Elid • Snim • <span class="refcell" data-k="ref5">Réf : PP/ 310-313/003 Version 4</span></div>
+</div>
+<div id="saveToastF" class="toast-message">Saved</div>
+<input type="file" id="fileInputLogo" accept="image/*" style="display:none"><input type="file" id="fileInputLogo2" accept="image/*" style="display:none"><input type="file" id="fileJson" accept=".json,application/json" style="display:none">
+<script>
+var FB_KEY="AIzaSyCKFjmwVbx9vq-WaQk6XN0zeayFRKdQBFc";
+var DB_URL="https://geologpro-8b329-default-rtdb.firebaseio.com/geolog_situation_v1.json";
+var OWNER_EMAIL="boubecrinebilal@gmail.com";
+var authState=null; try{ authState=JSON.parse(localStorage.getItem('geolog_auth')||'null'); }catch(e){ authState=null; }
+function fbUrl(withAuth){ return (withAuth && authState && authState.idToken) ? DB_URL+'?auth='+encodeURIComponent(authState.idToken) : DB_URL; }
+function saveAuth(){ if(authState){ localStorage.setItem('geolog_auth',JSON.stringify(authState)); } else { localStorage.removeItem('geolog_auth'); } }
+function signOutFb(){ authState=null; saveAuth(); isEditing=false; isOwner=false; localStorage.setItem('geolog_edit','no'); localStorage.setItem('geolog_owner','no'); applyEditMode(); }
+function ensureToken(cb){
+  if(!authState){ cb(false); return; }
+  if(Date.now()<authState.expiresAt-60000 || !navigator.onLine){ cb(true); return; }
+  fetch('https://securetoken.googleapis.com/v1/token?key='+FB_KEY,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(authState.refreshToken)})
+  .then(function(r){return r.json();}).then(function(d){
+    if(d.id_token){ authState.idToken=d.id_token; authState.refreshToken=d.refresh_token; authState.expiresAt=Date.now()+parseInt(d.expires_in,10)*1000; saveAuth(); cb(true); }
+    else { signOutFb(); showToastF('🔒 Session expired - sign in again'); cb(false); }
+  }).catch(function(){ cb(false); });
+}
+var isEditing=false; var isOwner=false; var _z=1; var localSavedAt=0; var isApplyingRemote=false;
+window._savePending=false; window._lastFailToast=0;
+function toArr(x){ if(!x){return [];} if(Array.isArray(x)){return x.filter(function(v){return v!==null&&v!==undefined;});} return Object.keys(x).sort(function(a,b){return a-b;}).map(function(k){return x[k];}); }
+function setLogo(src){ if(!src){return;} ['','R','A','P','T'].forEach(function(sf){ var im=document.getElementById('logoImg'+sf), ph=document.getElementById('logoPlaceholder'+sf); if(im){ im.src=src; im.style.display='block'; } if(ph){ ph.style.display='none'; } }); }
+function getLogo(){ var im=document.getElementById('logoImg'); if(im && im.style.display==='block' && im.getAttribute('src')){ return im.getAttribute('src'); } return ''; }
+function failToast(t){ var n=Date.now(); if(n-window._lastFailToast>30000){ window._lastFailToast=n; showToastF(t); } }
+function showToastF(t){ var el=document.getElementById('saveToastF'); el.textContent=t; el.style.opacity=1; setTimeout(function(){el.style.opacity=0;},3000); }
+function updateNetBar(online){
+  var bar=document.getElementById('netBar'); var txt=document.getElementById('netText'); var dot=document.getElementById('netDot');
+  if(!bar||!txt){return;}
+  if(!navigator.onLine){ bar.className='net-bar offline'; if(dot){dot.className='dot off';} txt.textContent='📴 OFFLINE • Saved on this phone • Will sync to Cloud when internet returns'; }
+  else if(online){ bar.className='net-bar online'; if(dot){dot.className='dot';} txt.textContent='🌐 ONLINE + OFFLINE • Synced to Cloud • All team phones see same data'; }
+  else { bar.className='net-bar offline'; if(dot){dot.className='dot off';} txt.textContent='📴 OFFLINE • Saved on this phone • Sign in to sync'; }
+}
+function pushToCloud(payload){
+  if(!navigator.onLine || !authState){return;}
+  ensureToken(function(ok){
+    if(!ok){return;}
+    var body=JSON.stringify(payload);
+    var opt={method:'PUT',headers:{'Content-Type':'application/json'},body:body};
+    if(body.length<60000){ opt.keepalive=true; }
+    fetch(fbUrl(true),opt).then(function(r){
+      if(r.ok){ updateNetBar(true); }
+      else { failToast('❌ Cloud save failed ('+r.status+') - sign in again / check cloud rules'); }
+    }).catch(function(){ failToast('📴 Cloud save failed - kept on this phone, will retry'); });
+  });
+}
+function readCloud(useAuth,cb){
+  fetch(fbUrl(useAuth),{cache:'no-store'}).then(function(r){
+    if((r.status===401||r.status===403) && useAuth){ readCloud(false,cb); return; }
+    if(r.status===401||r.status===403){ cb(new Error('denied')); return; }
+    if(!r.ok){ cb(new Error('http '+r.status)); return; }
+    r.json().then(function(v){ cb(null,v); }).catch(function(e){ cb(e); });
+  }).catch(function(e){ cb(e); });
+}
+function pullFromCloud(){
+  if(!navigator.onLine){ updateNetBar(false); return; }
+  ensureToken(function(){
+    readCloud(!!authState,function(err,val){
+      if(err){
+        updateNetBar(false);
+        if(err.message==='denied'){ failToast('🔒 Cloud blocks reading - set rules: .read = true'); }
+        return;
+      }
+      updateNetBar(true);
+      var lp=getBackupPayload();
+      if(!val || !val.data){
+        if(isEditing && authState && lp){ pushToCloud(lp); }
+        return;
+      }
+      var remoteTime=val.savedAt||0;
+      if(remoteTime>localSavedAt){
+        if(window._savePending){ return; }
+        isApplyingRemote=true; localSavedAt=remoteTime;
+        try{ var js=JSON.stringify(val); localStorage.setItem('SITU_FORATION_V9_OFFLINE', js); localStorage.setItem('SITU_FORATION_V2_BACKUP', js); localStorage.setItem('SITU_FORATION_V2_LASTGOOD', js); }catch(e){}
+        try{ loadDataF(val.data); showToastF('🌐 Synced from Cloud!'); }catch(e2){ console.error(e2); }
+        setTimeout(function(){isApplyingRemote=false;},500);
+      } else if(localSavedAt>remoteTime && isEditing && authState && lp){
+        pushToCloud(lp);
+      }
+    });
+  });
+}
+function manualSyncF(){
+  if(!navigator.onLine){ showToastF('📴 No internet - saved offline, will sync later'); return; }
+  if(isEditing && authState){ saveNowF(true); }
+  else { pullFromCloud(); showToastF('🔄 Loading latest data from Cloud...'); }
+}
+function applyEditMode(){
+  var btn=document.getElementById('editToggleBtn'); var banner=document.getElementById('viewBanner'); var cpBtn=document.getElementById('changePassBtn');
+  if(btn){ if(isEditing){btn.textContent='🔒 Lock View'; btn.className='lockbtn';} else {btn.textContent='🔓 Unlock to Edit'; btn.className='editbtn';} }
+  if(cpBtn){ if(isEditing && isOwner){cpBtn.style.display='inline-block';} else {cpBtn.style.display='none';} }
+  if(banner){ if(isEditing && isOwner){banner.textContent='👑 OWNER MODE — Boubecrine Elid'; banner.className='view-banner owner editing';} else if(isEditing){banner.textContent='✏️ TEAM EDIT MODE — You can ADD / EDIT'; banner.className='view-banner editing';} else {banner.textContent='👀 VIEW MODE • live data from Cloud • 🔒 Sign in to edit'; banner.className='view-banner';} }
+  var cells=document.querySelectorAll('.scroll-cell');
+  for(var i=0;i<cells.length;i++){ cells[i].setAttribute('contenteditable', isEditing ? 'true' : 'false'); }
+  var inputs=document.querySelectorAll('#metaDirection,#metaChefDept,#metaChefService,#metaHydrogeologue,#metaObj,#metaZones,#pompageDateInputF,#meetStart,#meetEnd,#metaObjR,#metaObjP,#metaDirectionP,#metaChefDeptP,#metaChefServiceP,#metaHydrogeologueP,#metaZonesP,#metaDirectionR,#metaChefDeptR,#metaChefServiceR,#metaHydrogeologueR,#metaZonesR,#researchDateInput,#commentF,#commentR,#commentA,#commentP,#commentT');
+  for(var j=0;j<inputs.length;j++){ inputs[j].readOnly=!isEditing; }
+  var rcs=document.querySelectorAll('#meetPres, #cardKPI .lcell, #cardSA .lcell, #cardFI .lcell, #tableBodyR .rcell, #cardACT .lcell, #cardPOMP .lcell, #cardPT .lcell, .refcell'); for(var r=0;r<rcs.length;r++){ rcs[r].setAttribute('contenteditable', isEditing ? 'true' : 'false'); }
+  var btns=document.querySelectorAll('#addRowBtnF,#deleteRowBtnF,#saveTableBtnF,#resetTableBtnF,#addRowBtnR,#deleteRowBtnR,#saveTableBtnR,#resetTableBtnR,#addRowBtnAD,#deleteRowBtnAD,#addRowBtnAH,#deleteRowBtnAH,#addRowBtnAE,#deleteRowBtnAE,#addRowBtnAS,#deleteRowBtnAS,#addRowBtnPC,#deleteRowBtnPC,#addRowBtnPB,#deleteRowBtnPB,#saveTableBtnA,#resetTableBtnA,#saveTableBtnP,#resetTableBtnP,#saveTableBtnT,#resetTableBtnT');
+  for(var k=0;k<btns.length;k++){ btns[k].disabled=!isEditing; }
+  var kb=document.querySelectorAll('#cardKPI .kbtn,#cardSA .kbtn,#kpiDate,#fiD,#cardFI button.fbtn:not(.fplay)'); for(var q=0;q<kb.length;q++){ if(kb[q].tagName==='INPUT'){ kb[q].readOnly=!isEditing; } else { kb[q].disabled=!isEditing; } }
+}
+function toggleEdit(){ if(isEditing){lockView(); return;} document.getElementById('editLock').style.display='flex'; document.getElementById('editErr').textContent=''; }
+function closeEditLock(){ document.getElementById('editLock').style.display='none'; }
+function _hex(buf){ return Array.prototype.map.call(new Uint8Array(buf),function(b){return ('0'+b.toString(16)).slice(-2);}).join(''); }
+function _hashPw(email,pw,saltHex,cb){
+  try{
+    if(!(window.crypto&&crypto.subtle)){cb(null);return;}
+    var enc=new TextEncoder(); var salt=new Uint8Array((saltHex.match(/../g)||[]).map(function(h){return parseInt(h,16);}));
+    crypto.subtle.importKey('raw',enc.encode(email+':'+pw),'PBKDF2',false,['deriveBits']).then(function(k){
+      return crypto.subtle.deriveBits({name:'PBKDF2',salt:salt,iterations:100000,hash:'SHA-256'},k,256);
+    }).then(function(bits){cb(_hex(bits));}).catch(function(){cb(null);});
+  }catch(e){cb(null);}
+}
+function rememberOffline(email,pw){
+  try{ var salt=_hex(crypto.getRandomValues(new Uint8Array(16)));
+    _hashPw(email,pw,salt,function(h){ if(h){ localStorage.setItem('geolog_offline',JSON.stringify({email:email,salt:salt,hash:h})); } });
+  }catch(e){}
+}
+function startEditing(em,offline){
+  isEditing=true; isOwner=(em===OWNER_EMAIL.toLowerCase());
+  localStorage.setItem('geolog_edit','yes'); localStorage.setItem('geolog_owner',isOwner?'yes':'no');
+  document.getElementById('editInput').value=''; document.getElementById('editErr').textContent='';
+  closeEditLock(); applyEditMode();
+  showToastF((isOwner?'👑 Welcome Owner!':'✏️ Welcome Team!')+(offline?' (offline)':''));
+  if(!offline){ pullFromCloud(); }
+}
+function offlineUnlock(em,pw,err){
+  var rec=null; try{ rec=JSON.parse(localStorage.getItem('geolog_offline')||'null'); }catch(e){}
+  if(!rec||rec.email!==em){ err.textContent='📴 Sign in online once on this phone first'; return; }
+  _hashPw(em,pw,rec.salt,function(h){
+    if(!h||h!==rec.hash){ err.textContent='❌ Wrong email or password'; return; }
+    startEditing(em,true);
+  });
+}
+function lockView(){ isEditing=false; isOwner=false; localStorage.setItem('geolog_edit','no'); localStorage.setItem('geolog_owner','no'); applyEditMode(); }
+function unlockEdit(){
+  var em=document.getElementById('editEmail').value.trim().toLowerCase(); var pw=document.getElementById('editInput').value;
+  var err=document.getElementById('editErr');
+  if(!em||!pw){err.textContent='❌ Enter email and password'; return;}
+  if(!navigator.onLine){ offlineUnlock(em,pw,err); return; }
+  err.textContent='⏳ Signing in...';
+  fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+FB_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,password:pw,returnSecureToken:true})})
+  .then(function(r){return r.json();}).then(function(d){
+    if(!d.idToken){err.textContent='❌ Wrong email or password'; return;}
+    authState={idToken:d.idToken,refreshToken:d.refreshToken,expiresAt:Date.now()+parseInt(d.expiresIn,10)*1000,email:em}; saveAuth();
+    rememberOffline(em,pw); startEditing(em,false);
+  }).catch(function(){ offlineUnlock(em,pw,err); });
+}
+function openChangePass(){ if(!isOwner){return;} document.getElementById('changePassBox').style.display='flex'; }
+function closeChangePass(){ document.getElementById('changePassBox').style.display='none'; }
+function setZoom(z){ if(z<0.5){z=0.5;} if(z>1.8){z=1.8;} _z=z; var l=document.getElementById('zoomLabel'); if(l){l.textContent=Math.round(_z*100)+'%';} var s=document.getElementById('zoomSlider'); if(s){s.value=Math.round(_z*100);} document.body.style.zoom=_z; localStorage.setItem('geolog_zoom', String(_z)); }
+function zoomAll(d){ setZoom(_z+d); }
+function zoomFit(){ setZoom(1); window.scrollTo(0,0); }
+function tryEditBg(color){
+  if(!isEditing){ showToastF('🔒 Unlock first to change background'); return; }
+  var card=document.getElementById('cardST'); paintBg(color);
+  var btns=document.querySelectorAll('.bg-bar button[data-bg]');
+  for(var i=0;i<btns.length;i++){ if(btns[i].getAttribute('data-bg')===color){btns[i].classList.add('active');} else {btns[i].classList.remove('active');} }
+  var p=document.getElementById('stBgPicker'); if(p){p.value=color;}
+  localStorage.setItem('geolog_bg', color); saveNowF(false); showToastF('🎨 Background changed!');
+}
+function isEmptyData(d){ if(!d){return true;} if(!d.rows || d.rows.length===0){return true;} var has=false; for(var i=0;i<d.rows.length;i++){ var r=d.rows[i]; if((r.machine||'').trim() || (r.forage||'').trim() || (r.observation||'').trim()){has=true; break;} } return !has; }
+function isEmptyPayload(p){ return !p || !p.data; }
+function getBackupPayload(){ var keys=['SITU_FORATION_V9_OFFLINE','SITU_FORATION_V2_BACKUP','SITU_FORATION_V2_LASTGOOD']; var best=null; for(var i=0;i<keys.length;i++){ var t=localStorage.getItem(keys[i]); if(!t){continue;} var p=null; try{ p=JSON.parse(t); }catch(e){ continue; } if(p && !isEmptyPayload(p) && (!best || (p.savedAt||0)>(best.savedAt||0))){ best=p; } } return best; }
+function restoreLastGood(){ var p=getBackupPayload(); if(!p){showToastF('❌ No backup found'); return;} loadDataF(p.data); localSavedAt=p.savedAt||Date.now(); showToastF('♻️ Restored Last Good!'); }
+function getDefaultRows(){ return [{machine:'Schramm1',forage:'GDOE7',geologist:'Kane',prof:'115',real:'0',ae:'61m',quality:'Neant',q:'15',observation:'Le sondeur ne répond pas'},{machine:'Schramm2',forage:'HAMOE22',geologist:'Boubecrine',prof:'54.4',real:'0',ae:'50',quality:'Neant',q:'0',observation:'Pénétrer le ciments'},{machine:'R50N°1',forage:'V33',geologist:'Ahmed',prof:'0',real:'0',ae:'0',quality:'Neant',q:'8',observation:'Répechage en cours'},{machine:'R50N°2',forage:'HAMOP28',geologist:'Greibiz',prof:'7',real:'7',ae:'0',quality:'Neant',q:'0',observation:'Cimenté'},{machine:'RC',forage:'NO38',geologist:'Mohamed',prof:'48',real:'48',ae:'0',quality:'Neant',q:'0',observation:'RAS'}]; }
+function collectDataF(){
+  var rows=[]; var trs=document.querySelectorAll('#tableBodyF tr');
+  for(var i=0;i<trs.length;i++){ var cells=trs[i].querySelectorAll('.scroll-cell'); rows.push({machine:cells[0]?cells[0].textContent:'',forage:cells[1]?cells[1].textContent:'',geologist:cells[2]?cells[2].textContent:'',prof:cells[3]?cells[3].textContent:'',real:cells[4]?cells[4].textContent:'',ae:cells[5]?cells[5].textContent:'',quality:cells[6]?cells[6].textContent:'',q:cells[7]?cells[7].textContent:'',observation:cells[8]?cells[8].textContent:''}); }
+  var getVal=function(id){ var e=document.getElementById(id); if(e){return e.value;} return ''; };
+  return {date:getVal('pompageDateInputF'),meta:{direction:getVal('metaDirection'),chefDept:getVal('metaChefDept'),chefService:getVal('metaChefService'),hydrogeologue:getVal('metaHydrogeologue'),obj:getVal('metaObj'),zones:getVal('metaZones')},bg:localStorage.getItem('geolog_bg')||'#ffffff',rows:rows,logo:getLogo(),research:collectResearch(),commentF:(document.getElementById('commentF')||{}).value||'',meet:collectMeet(),kpi:collectKpi(),fiche:collectFi(),act:collectAct(),pomp:collectPomp(),pt:collectPT(),refs:collectRefs(),logo2:getLogo2()};
+}
+function addRowF(data){
+  var tb=document.getElementById('tableBodyF'); if(!tb){return;}
+  var tr=document.createElement('tr');
+  tr.innerHTML='<td class="machine-cell"><div class="scroll-cell"></div></td><td class="forage-cell"><div class="scroll-cell"></div></td><td class="geologist-cell"><div class="scroll-cell"></div></td><td><div class="scroll-cell"></div></td><td><div class="scroll-cell"></div></td><td><div class="scroll-cell"></div></td><td class="quality-cell"><div class="scroll-cell">Neant</div></td><td><div class="scroll-cell"></div></td><td class="obs-cell"><div class="scroll-cell"></div></td>';
+  if(data){ var c=tr.querySelectorAll('.scroll-cell'); if(c[0]){c[0].textContent=data.machine||'';} if(c[1]){c[1].textContent=data.forage||'';} if(c[2]){c[2].textContent=data.geologist||'';} if(c[3]){c[3].textContent=data.prof||'';} if(c[4]){c[4].textContent=data.real||'';} if(c[5]){c[5].textContent=data.ae||'';} if(c[6]){c[6].textContent=data.quality||'Neant';} if(c[7]){c[7].textContent=data.q||'';} if(c[8]){c[8].textContent=data.observation||'';} }
+  tb.appendChild(tr); applyEditMode();
+}
+function loadDataF(d){
+  if(!d){return;}
+  var setVal=function(id,val){ var e=document.getElementById(id); if(e && val!==undefined){e.value=val;} };
+  setVal('pompageDateInputF', d.date || '2026-11-28');
+  if(d.meta){ setVal('metaDirection', d.meta.direction); setVal('metaChefDept', d.meta.chefDept); setVal('metaChefService', d.meta.chefService); setVal('metaHydrogeologue', d.meta.hydrogeologue || d.meta.ingenieur || ''); setVal('metaObj', d.meta.obj || '15.5MT'); setVal('metaZones', d.meta.zones || ''); }
+  if(d.bg){ var card=document.getElementById('cardST'); paintBg(d.bg); var pk=document.getElementById('stBgPicker'); if(pk){pk.value=d.bg;} localStorage.setItem('geolog_bg', d.bg); }
+  var tb=document.getElementById('tableBodyF'); if(!tb){return;}
+  var rows=toArr(d.rows); if(rows.length>0){ tb.innerHTML=''; for(var i=0;i<rows.length;i++){ addRowF(rows[i]); } }
+  var cf=document.getElementById('commentF'); if(cf && d.commentF!==undefined){ cf.value=d.commentF; }
+  if(d.logo){ setLogo(d.logo); }
+  if(d.act){ try{ loadAct(d.act); }catch(e){ console.error('act',e); } }
+  var pm=d.pomp||((d.act&&d.act.rowsE)?{rowsE:d.act.rowsE}:null); if(pm){ try{ loadPomp(pm); }catch(e){ console.error('pomp',e); } }
+  if(d.pt){ try{ loadPT(d.pt); }catch(e){ console.error('pt',e); } }
+  if(d.refs){ loadRefs(d.refs); }
+  if(d.meet){ loadMeet(d.meet); }
+  if(d.kpi){ renderKpi(d.kpi); }
+  if(d.fiche){ loadFi(d.fiche); }
+  if(d.logo2){ setLogo2(d.logo2); }
+  mirrorMeta(); if(d.research){ try{ loadResearch(d.research); }catch(e){ console.error('research',e); } }
+  applyEditMode();
+}
+function saveNowF(showMsg){
+  if(!isEditing && showMsg){ showToastF('🔒 Unlock first'); return; }
+  if(!isEditing && !showMsg){ return; }
+  if(isApplyingRemote){return;}
+  window._savePending=false;
+  var data=collectDataF(); var now=Date.now(); localSavedAt=now;
+  var payload={data:data, savedAt:now, updatedBy: isOwner ? 'owner' : 'team'};
+  try{ var js=JSON.stringify(payload); localStorage.setItem('SITU_FORATION_V9_OFFLINE', js); localStorage.setItem('SITU_FORATION_V2_BACKUP', js); localStorage.setItem('SITU_FORATION_V2_LASTGOOD', js); }catch(e){ failToast('⚠️ Phone storage full - saving to cloud only'); }
+  pushToCloud(payload);
+  if(showMsg){ if(navigator.onLine){showToastF('✅ SAVED + SYNCED to Cloud!');} else {showToastF('✅ SAVED OFFLINE - will sync when online!');} }
+}
+function forceSyncF(){ saveNowF(true); }
+function loadAllF(){
+  var savedBg=localStorage.getItem('geolog_bg'); if(savedBg){ var card=document.getElementById('cardST'); paintBg(savedBg); var pk=document.getElementById('stBgPicker'); if(pk){pk.value=savedBg;} }
+  var p=getBackupPayload(); if(p && !isEmptyPayload(p)){ loadDataF(p.data); localSavedAt=p.savedAt||0; }
+  var z=localStorage.getItem('geolog_zoom'); if(z){ setZoom(parseFloat(z)); }
+  if(authState && localStorage.getItem('geolog_edit')==='yes'){ isEditing=true; isOwner=(authState.email===OWNER_EMAIL.toLowerCase()); }
+  applyEditMode(); pullFromCloud(); setInterval(pullFromCloud, 5000);
+}
+function printPage(){ document.body.classList.remove('print-all'); window.print(); }
+function printAll(){ document.body.classList.add('print-all'); window.print(); setTimeout(function(){ document.body.classList.remove('print-all'); },1500); }
+window.addEventListener('afterprint',function(){ document.body.classList.remove('print-all'); });
+function copyAllLink(){ if(navigator.clipboard){ navigator.clipboard.writeText(location.href); showToastF('🔗 Link copied!'); } else { showToastF('🔗 '+location.href); } }
+document.getElementById('addRowBtnF').onclick=function(){ if(!isEditing){showToastF('🔒 Unlock first'); return;} addRowF(null); showToastF('➕ New line added!'); saveNowF(false); };
+document.getElementById('deleteRowBtnF').onclick=function(){ if(!isEditing){showToastF('🔒 Unlock first'); return;} var tb=document.getElementById('tableBodyF'); if(tb.rows.length>1){tb.removeChild(tb.lastChild); saveNowF(false);} };
+document.getElementById('saveTableBtnF').onclick=function(){ if(!isEditing){showToastF('🔒 Unlock first'); return;} saveNowF(true); };
+document.getElementById('resetTableBtnF').onclick=function(){ if(!isEditing){showToastF('🔒 Unlock first'); return;} if(!confirm('Reset? Backup stays!')){return;} loadDataF({date:'2026-11-28', rows:getDefaultRows()}); saveNowF(true); };
+document.getElementById('logoWrap').onclick=function(){ if(!isEditing){showToastF('🔒 Unlock first to change logo'); return;} document.getElementById('fileInputLogo').click(); };
+document.getElementById('fileInputLogo').addEventListener('change', function(e){
+  var f=e.target.files[0]; if(!f){return;}
+  var reader=new FileReader();
+  reader.onload=function(ev){
+    var img=new Image();
+    img.onload=function(){ var canvas=document.createElement('canvas'); var scale=Math.min(1,200/img.width); canvas.width=Math.max(1,Math.round(img.width*scale)); canvas.height=Math.max(1,Math.round(img.height*scale)); var ctx=canvas.getContext('2d'); ctx.drawImage(img,0,0,canvas.width,canvas.height); var smallSrc=canvas.toDataURL('image/jpeg',0.6); setLogo(smallSrc); saveNowF(false); };
+    img.src=ev.target.result;
+  };
+  reader.readAsDataURL(f); e.target.value='';
+});
+document.addEventListener('input', function(e){ if(!isEditing){return;} if(e.target.tagName==='INPUT' || e.target.tagName==='TEXTAREA' || (e.target.className==='scroll-cell'||e.target.className==='rcell'||e.target.className==='lcell'||e.target.className==='refcell')){ window._savePending=true; clearTimeout(window._saveT); window._saveT=setTimeout(function(){saveNowF(false);},700); } });
+function flushPending(){ if(isEditing && window._savePending){ clearTimeout(window._saveT); saveNowF(false); } }
+document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden'){ flushPending(); } });
+window.addEventListener('pagehide',flushPending);
+window.addEventListener('online', function(){ updateNetBar(true); pullFromCloud(); });
+window.addEventListener('offline', function(){ updateNetBar(false); });
+
+var RDEF=[{d:'Exhaure',t:'Rotary',pm:'0',rm:'0',pa:'6000',ra:'3598'},{d:'Exploitation',t:'Rotary',pm:'670',rm:'68,4',pa:'2000',ra:'2106,6'},{d:'Reconnaiss',t:'Percussion',pm:'375',rm:'0',pa:'6000',ra:'3784'},{d:'Piézomètre',t:'Percussion',pm:'375',rm:'102',pa:'3000',ra:'6697'}];
+function paintBg(c){ ['cardST','cardPR','cardACT','cardPOMP','cardPT'].forEach(function(id){ var e=document.getElementById(id); if(e){e.style.background=c;} }); var p=document.getElementById('stBgPicker'); if(p){p.value=c;} }
+function rNum(t){ t=(t||'').toString().trim().replace(/\s/g,'').replace(',','.'); var n=parseFloat(t); return isNaN(n)?0:n; }
+function rFmt(n){ return (Math.round(n*10)/10).toString().replace('.',','); }
+function pct(a,b){ return b>0 ? Math.round(a/b*100) : '—'; }
+function setRP(el,val){ el.textContent=val; el.className='rcalc'+((typeof val==='number' && val>=100)?' ok':''); }
+function calcR(){
+  var s={pm:0,rm:0,pa:0,ra:0}; var trs=document.querySelectorAll('#tableBodyR tr');
+  for(var i=0;i<trs.length;i++){
+    var v={}; ['pm','rm','pa','ra'].forEach(function(k){ v[k]=rNum(trs[i].querySelector('[data-k="'+k+'"]').textContent); s[k]+=v[k]; });
+    setRP(trs[i].querySelector('[data-k="rpm"]'),pct(v.rm,v.pm));
+    setRP(trs[i].querySelector('[data-k="rpa"]'),pct(v.ra,v.pa));
+  }
+  ['pm','rm','pa','ra'].forEach(function(k){ document.getElementById('rt-'+k).textContent=rFmt(s[k]); });
+  setRP(document.getElementById('rt-rpm'),pct(s.rm,s.pm));
+  setRP(document.getElementById('rt-rpa'),pct(s.ra,s.pa));
+}
+function addRowR(d){
+  var tb=document.getElementById('tableBodyR'); d=d||{d:'Nouveau',t:'Rotary',pm:'0',rm:'0',pa:'0',ra:'0'};
+  var tr=document.createElement('tr');
+  tr.innerHTML='<td class="dom-cell"><div class="rcell" data-k="d"></div></td><td class="type-cell"><div class="rcell" data-k="t"></div></td><td><div class="rcell" data-k="pm"></div></td><td><div class="rcell" data-k="rm"></div></td><td class="rp-cell"><div class="rcalc" data-k="rpm">—</div></td><td><div class="rcell" data-k="pa"></div></td><td><div class="rcell" data-k="ra"></div></td><td class="rp-cell"><div class="rcalc" data-k="rpa">—</div></td>';
+  ['d','t','pm','rm','pa','ra'].forEach(function(k){ tr.querySelector('[data-k="'+k+'"]').textContent=(d[k]!==undefined?d[k]:''); });
+  tb.appendChild(tr); applyEditMode(); calcR();
+}
+function collectResearch(){
+  var rows=[]; var trs=document.querySelectorAll('#tableBodyR tr');
+  for(var i=0;i<trs.length;i++){ var o={}; ['d','t','pm','rm','pa','ra'].forEach(function(k){ o[k]=trs[i].querySelector('[data-k="'+k+'"]').textContent; }); rows.push(o); }
+  return {date:document.getElementById('researchDateInput').value, comment:document.getElementById('commentR').value, rows:rows};
+}
+function loadResearch(r){
+  if(!r){return;}
+  if(r.date){ document.getElementById('researchDateInput').value=r.date; }
+  if(r.comment!==undefined){ document.getElementById('commentR').value=r.comment; }
+  var rr=toArr(r.rows); if(rr.length>0){ document.getElementById('tableBodyR').innerHTML=''; for(var i=0;i<rr.length;i++){ addRowR(rr[i]); } }
+  applyEditMode(); calcR();
+}
+var MP=[['metaDirection','metaDirectionR'],['metaChefDept','metaChefDeptR'],['metaChefService','metaChefServiceR'],['metaHydrogeologue','metaHydrogeologueR'],['metaObj','metaObjR'],['metaZones','metaZonesR']];
+var MG=[['metaDirection','metaDirectionR','metaDirectionP'],['metaChefDept','metaChefDeptR','metaChefDeptP'],['metaChefService','metaChefServiceR','metaChefServiceP'],['metaHydrogeologue','metaHydrogeologueR','metaHydrogeologueP'],['metaObj','metaObjR','metaObjP'],['metaZones','metaZonesR','metaZonesP']];
+function mirrorMeta(){ MG.forEach(function(g){ var a=document.getElementById(g[0]); if(!a){return;} for(var i=1;i<g.length;i++){ var b=document.getElementById(g[i]); if(b){ b.value=a.value; } } }); }
+document.addEventListener('input',function(e){ MG.forEach(function(g){ if(g.indexOf(e.target.id)>=0){ g.forEach(function(id){ var el=document.getElementById(id); if(el&&el!==e.target){ el.value=e.target.value; } }); } }); });
+document.getElementById('tableBodyR').addEventListener('input',calcR);
+document.getElementById('addRowBtnR').onclick=function(){ if(!isEditing){showToastF('🔒 Unlock first'); return;} addRowR(null); showToastF('➕ New line added!'); saveNowF(false); };
+document.getElementById('deleteRowBtnR').onclick=function(){ if(!isEditing){showToastF('🔒 Unlock first'); return;} var tb=document.getElementById('tableBodyR'); if(tb.rows.length>1){ tb.removeChild(tb.lastChild); calcR(); saveNowF(false); } };
+document.getElementById('saveTableBtnR').onclick=function(){ if(!isEditing){showToastF('🔒 Unlock first'); return;} saveNowF(true); };
+document.getElementById('resetTableBtnR').onclick=function(){ if(!isEditing){showToastF('🔒 Unlock first'); return;} if(!confirm('Reset? Backup stays!')){return;} loadResearch({date:'2026-12-08', rows:RDEF}); saveNowF(true); };
+function showPage(n){
+  var groups=[['cardST','cardPR'],['cardACT'],['cardPOMP'],['cardPT'],['cardKPI'],['cardFI'],['cardSA']];
+  groups.forEach(function(g,i){ g.forEach(function(id){ var e=document.getElementById(id); if(e){ e.style.display=(i+1===n)?'':'none'; } }); var b=document.getElementById('pgBtn'+(i+1)); if(b){ b.className='pg pgc'+((i+1===n)?' active':''); } });
+  localStorage.setItem('geolog_page4', String(n)); window.scrollTo(0,0);
+}
+loadResearch({date:'2026-12-08', rows:RDEF});
+showPage(1);
+
+var ADEF={dj:'4/5 (80%)',dm:'44/63 (71%)',da:'901/907',hm:'3/5 (90%)',comment:'',
+rowsD:[{a:'Remonter pompe + déplacement vers TSOE66B',r:'23019'},{a:"Évaluation de l'arrivée d'eau T032 + suivi opération soufflage T029",r:'23024'},{a:'Mise à jour suivi fiche récapitulatif',r:'24190'},{a:'Inspection labo + vérification suivi de salinité',r:'24191/18536'},{a:'',r:''}],
+rowsH:[{a:'Confection de crochet de sondes sur véhicule'},{a:'Confection caisse protection pompe'},{a:''},{a:''},{a:''}]};
+var PDEF={comment:'',rowsE:[{f:'TSOE66b',p:'Attente déplacement',d:'-',r:'-',o:'-'},{},{}],
+rowsS:[{s:'KHREIZA',f:'7',su:'2',co:'2',bo:'0',de:'2',ro:'0',ad:'3',an:'2',as:'0'},{s:'Oued El Gah',f:'8',su:'1',co:'0',bo:'0',de:'0',ro:'2',ad:'8',an:'0',as:'0'},{s:'L AZRAG',f:'3',su:'0',co:'1',bo:'0',de:'0',ro:'1',ad:'0',an:'0',as:'0'},{s:'TARF SREY',f:'8',su:'0',co:'1',bo:'1',de:'0',ro:'3',ad:'1',an:'1',as:'0'},{s:'TIGLELATEN',f:'4',su:'0',co:'1',bo:'1',de:'0',ro:'1',ad:'0',an:'2',as:'0'},{s:'EL ERGUIYA',f:'1',su:'0',co:'0',bo:'0',de:'0',ro:'1',ad:'0',an:'0',as:'0'},{s:'KEDIA M HAOUDATT',f:'9',su:'1',co:'1',bo:'2',de:'0',ro:'2',ad:'2',an:'5',as:'0'}],
+m1:{f:'40'}};
+var TDEF={comment:'',
+rowsC:[{p:'Caisse pompe',a:'Suivi confection',r:'24191',e:'',s:'Modèle envoyé'},{p:'BDD Centrale',a:'Réorganisation',r:'19094/24191',e:'30/12/2026',s:'En cours'},{p:'PP + MO',a:'Révision',r:'19094/24190/24191',e:'',s:'En cours'},{},{}],
+rowsB:[{p:'Tubes pompe insuffisants',i:'NP imposé',r:'Attente commande'},{p:'Problème réducteur T731 + T540',i:"Limitation d'intervention",r:'Attente garage'},{p:'Nombre de sondes insuffisant',i:'Retard de relevé',r:'Attente commande'},{}]};
+var TB={AD:{b:'tableBodyAD',k:['a','r','d'],num:1,left:['a']},AH:{b:'tableBodyAH',k:['a','d'],num:1,left:['a']},AE:{b:'tableBodyAE',k:['f','p','d','r','o'],left:['p','o']},AS:{b:'tableBodyAS',k:['s','f','su','co','bo','de','ro','ad','an','as'],left:['s']},PC:{b:'tableBodyPC',k:['p','a','r','e','s'],left:['p','a','s']},PB:{b:'tableBodyPB',k:['p','i','r'],left:['p','i','r']}};
+function renumA(b){ var trs=document.querySelectorAll('#'+b+' tr'); for(var i=0;i<trs.length;i++){ var n=trs[i].querySelector('.nn'); if(n){ n.textContent=i+1; } } }
+function addRowG(code,d){
+  var c=TB[code], tb=document.getElementById(c.b); d=d||{}; var tr=document.createElement('tr'); var h=c.num?'<td class="nn"></td>':'';
+  c.k.forEach(function(k){ if((code==='AD'||code==='AH')&&k==='d'){ h+='<td><div class="tgl" data-k="d"></div></td>'; } else { h+='<td'+(c.left.indexOf(k)>=0?' class="al"':'')+'><div class="lcell" data-k="'+k+'"></div></td>'; } });
+  tr.innerHTML=h; c.k.forEach(function(k){ tr.querySelector('[data-k="'+k+'"]').textContent=(d[k]!==undefined?d[k]:''); });
+  tb.appendChild(tr); if(c.num){ renumA(c.b); } if(code==='AS'){ calcS(); } applyEditMode();
+}
+function colG(code){ var c=TB[code], rows=[]; var trs=document.querySelectorAll('#'+c.b+' tr'); for(var i=0;i<trs.length;i++){ var o={}; c.k.forEach(function(k){ o[k]=trs[i].querySelector('[data-k="'+k+'"]').textContent; }); rows.push(o); } return rows; }
+function fillG(code,rows){ var rr=toArr(rows); if(rr.length>0){ document.getElementById(TB[code].b).innerHTML=''; rr.forEach(function(r){ addRowG(code,r); }); } }
+function calcS(){ ['f','su','co','bo','de','ro','ad','an','as'].forEach(function(k){ var t=0; var cs=document.querySelectorAll('#tableBodyAS [data-k="'+k+'"]'); for(var i=0;i<cs.length;i++){ t+=rNum(cs[i].textContent); } var o=document.querySelector('#tableAS [data-t="'+k+'"]'); if(o){ o.textContent=(Math.round(t*10)/10).toString().replace('.',','); } }); }
+function collectAct(){
+  var g=function(k){ var e=document.querySelector('#cardACT .ind [data-k="'+k+'"]'); return e?e.textContent:''; };
+  return {dj:g('dj'),dm:g('dm'),da:g('da'),hm:g('hm'),comment:document.getElementById('commentA').value,rowsD:colG('AD'),rowsH:colG('AH')};
+}
+function loadAct(a){
+  if(!a){return;}
+  ['dj','dm','da','hm'].forEach(function(k){ var e=document.querySelector('#cardACT .ind [data-k="'+k+'"]'); if(e && a[k]!==undefined){ e.textContent=a[k]; } });
+  if(a.comment!==undefined){ document.getElementById('commentA').value=a.comment; }
+  fillG('AD',a.rowsD); fillG('AH',a.rowsH); applyEditMode();
+}
+function collectPomp(){ var m1={}; var ms=document.querySelectorAll('#tableAS tfoot [data-m]'); for(var i=0;i<ms.length;i++){ m1[ms[i].getAttribute('data-m')]=ms[i].textContent; } return {rowsE:colG('AE'),rowsS:colG('AS'),m1:m1,comment:document.getElementById('commentP').value}; }
+function loadPomp(p){
+  if(!p){return;} fillG('AE',p.rowsE); fillG('AS',p.rowsS);
+  if(p.m1){ var ms=document.querySelectorAll('#tableAS tfoot [data-m]'); for(var i=0;i<ms.length;i++){ var k=ms[i].getAttribute('data-m'); if(p.m1[k]!==undefined){ ms[i].textContent=p.m1[k]; } } }
+  if(p.comment!==undefined){ document.getElementById('commentP').value=p.comment; }
+  applyEditMode(); calcS();
+}
+function collectPT(){ return {rowsC:colG('PC'),rowsB:colG('PB'),comment:document.getElementById('commentT').value}; }
+function loadPT(t){ if(!t){return;} fillG('PC',t.rowsC); fillG('PB',t.rowsB); if(t.comment!==undefined){ document.getElementById('commentT').value=t.comment; } applyEditMode(); }
+function collectRefs(){ var o={}; var rs=document.querySelectorAll('.refcell'); for(var i=0;i<rs.length;i++){ o[rs[i].getAttribute('data-k')]=rs[i].textContent; } return o; }
+function loadRefs(r){ if(!r){return;} var rs=document.querySelectorAll('.refcell'); for(var i=0;i<rs.length;i++){ var k=rs[i].getAttribute('data-k'); if(r[k]!==undefined){ rs[i].textContent=r[k]; } } }
+Object.keys(TB).forEach(function(code){
+  document.getElementById('addRowBtn'+code).onclick=function(){ if(!isEditing){showToastF('🔒 Unlock first'); return;} addRowG(code,{}); saveNowF(false); };
+  document.getElementById('deleteRowBtn'+code).onclick=function(){ if(!isEditing){showToastF('🔒 Unlock first'); return;} var t=document.getElementById(TB[code].b); if(t.rows.length>1){ t.removeChild(t.lastChild); if(code==='AS'){calcS();} saveNowF(false); } };
+});
+document.getElementById('tableBodyAS').addEventListener('input',calcS);
+['tableBodyAD','tableBodyAH'].forEach(function(id){ document.getElementById(id).addEventListener('click',function(e){
+  var t=e.target; if(!t.classList||!t.classList.contains('tgl')){return;}
+  if(!isEditing){ showToastF('🔒 Unlock first'); return; }
+  var v=t.textContent; t.textContent=(v===''?'✅':(v==='✅'?'🚫':'')); saveNowF(false);
+}); });
+[['A',function(){loadAct(ADEF);}],['P',function(){loadPomp(PDEF);}],['T',function(){loadPT(TDEF);}]].forEach(function(c){
+  document.getElementById('saveTableBtn'+c[0]).onclick=function(){ if(!isEditing){showToastF('🔒 Unlock first'); return;} saveNowF(true); };
+  document.getElementById('resetTableBtn'+c[0]).onclick=function(){ if(!isEditing){showToastF('🔒 Unlock first'); return;} if(!confirm('Reset? Backup stays!')){return;} c[1](); saveNowF(true); };
+});
+function setLogo2(src){ if(!src){return;} var ims=document.querySelectorAll('.logo2-img'); for(var i=0;i<ims.length;i++){ ims[i].src=src; ims[i].style.display='block'; } var ph=document.querySelectorAll('.logo2-ph'); for(var j=0;j<ph.length;j++){ ph[j].style.display='none'; } }
+function getLogo2(){ var im=document.querySelector('.logo2-img'); if(im && im.style.display==='block' && im.getAttribute('src')){ return im.getAttribute('src'); } return ''; }
+function pickLogo2(){ if(!isEditing){ showToastF('🔒 Unlock first to change image'); return; } document.getElementById('fileInputLogo2').click(); }
+document.getElementById('fileInputLogo2').addEventListener('change',function(e){
+  var f=e.target.files[0]; if(!f){return;} var rd=new FileReader();
+  rd.onload=function(ev){ var im=new Image(); im.onload=function(){ var sc=Math.min(1,240/im.width,120/im.height); var c=document.createElement('canvas'); c.width=Math.max(1,Math.round(im.width*sc)); c.height=Math.max(1,Math.round(im.height*sc)); c.getContext('2d').drawImage(im,0,0,c.width,c.height); setLogo2(c.toDataURL('image/png')); saveNowF(false); }; im.src=ev.target.result; };
+  rd.readAsDataURL(f); e.target.value='';
+});
+function exportJSON(){
+  var obj={app:'GeoLogPro',exportedAt:new Date().toISOString(),data:collectDataF()};
+  var blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}); var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download='geologpro_'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); document.body.removeChild(a); },500);
+  showToastF('⬇️ JSON exported');
+}
+function importJSON(){ if(!isEditing){ showToastF('🔒 Unlock first to import'); return; } document.getElementById('fileJson').click(); }
+document.getElementById('fileJson').addEventListener('change',function(e){
+  var f=e.target.files[0]; if(!f){return;} var rd=new FileReader();
+  rd.onload=function(ev){
+    try{
+      var j=JSON.parse(ev.target.result); var d=(j&&j.data)?j.data:j;
+      if(!d || typeof d!=='object'){ throw new Error('bad'); }
+      if(!confirm('Import this file? It will replace the current data.')){ return; }
+      loadDataF(d); saveNowF(true); showToastF('⬆️ JSON imported');
+    }catch(err){ showToastF('❌ Invalid JSON file'); }
+  };
+  rd.readAsText(f); e.target.value='';
+});
+try{ loadAct(ADEF); loadPomp(PDEF); loadPT(TDEF); }catch(e){ console.error(e); }
+function calcMeet(){
+  var a=document.getElementById('meetStart').value, b=document.getElementById('meetEnd').value, o=document.getElementById('meetDur');
+  if(a&&b){ var am=parseInt(a.slice(0,2),10)*60+parseInt(a.slice(3,5),10), bm=parseInt(b.slice(0,2),10)*60+parseInt(b.slice(3,5),10); var d=bm-am; if(d<0){ d+=1440; } var h=Math.floor(d/60), m=d%60; o.textContent=(h>0?h+' h ':'')+(m>0||h===0?m+' min':'').trim(); } else { o.textContent='—'; }
+  var toks=(document.getElementById('meetPres').textContent||'').split(/[\s,;\/+\-]+/).filter(function(x){ return x.length>0; });
+  document.getElementById('meetCount').textContent=toks.length;
+}
+function collectMeet(){ return {start:document.getElementById('meetStart').value,end:document.getElementById('meetEnd').value,pres:document.getElementById('meetPres').textContent}; }
+function loadMeet(m){ if(!m){return;} if(m.start!==undefined){ document.getElementById('meetStart').value=m.start; } if(m.end!==undefined){ document.getElementById('meetEnd').value=m.end; } if(m.pres!==undefined){ document.getElementById('meetPres').textContent=m.pres; } calcMeet(); }
+['meetStart','meetEnd'].forEach(function(id){ document.getElementById(id).addEventListener('change',function(){ calcMeet(); saveNowF(false); }); });
+document.getElementById('meetPres').addEventListener('input',calcMeet);
+[['meetNowS','meetStart'],['meetNowE','meetEnd']].forEach(function(c){ document.getElementById(c[0]).onclick=function(){ if(!isEditing){ showToastF('🔒 Unlock first'); return; } var d=new Date(); document.getElementById(c[1]).value=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); calcMeet(); saveNowF(false); }; });
+calcMeet();
+var KPIDEF={date:'2026-12-18',
+ t1:[['Accident','0','0','0'],['Incident','0','0','0'],['SD-Anomalies','0','0','0'],['Tri de déchets','—','—','—']],
+ t2:[['Audits','2/6','22'],['Standards','2/2','5'],['Gemba','1','23'],['Observation active','-/2','7'],['Gaspillage','—','—'],['Formation Lean','—','3'],['Formation Interne','1/2','7'],['Discussions','1','13']],
+ t3:[['Perforation','Taux de forages atteignant l’objectif','8'],['Perforation','Taux de réussite de transformation des sondages en forages d’exploitation (Q ≥ 5 m³/h)','100'],['Suivi de nappes','Taux de forages présentant un dépassement de débit > 25 % du débit préconisé','35'],['Suivi de nappes','Taux de forages présentant un Niveau Dynamique ≥ au Niveau Dynamique Critique','25'],['Surveillance','Taux de résolution des alertes et anomalies','7']]};
+var KPIHEAD={rbT1:['Indicateur','Jour','Mois','Année'],rbT2:['Indicateur','Mois courant','Total'],rbT3:['Activité','Indicateur','Taux (%)']};
+var KPIW={rbT1:['34%','',' ',''],rbT2:['44%','',''],rbT3:['28%','','15%']};
+function kEsc(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function kRow(r,n){ var h='<tr>'; for(var i=0;i<n;i++){ h+='<td'+(i===0?' class="al"':'')+'><div class="lcell">'+kEsc(r&&r[i]!==undefined?r[i]:'')+'</div></td>'; } return h+'</tr>'; }
+function kTable(id,cap,rows,color){
+  var hd=KPIHEAD[id], w=KPIW[id], n=hd.length, h='<table class="rb-t"><caption'+(color?' style="color:'+color+'"':'')+'>'+cap+'</caption><thead><tr>';
+  for(var i=0;i<n;i++){ h+='<th'+(w[i]&&w[i]!==' '?' style="width:'+w[i]+'"':'')+'>'+hd[i]+'</th>'; }
+  h+='</tr></thead><tbody id="'+id+'">'+rows.map(function(r){ return kRow(r,n); }).join('')+'</tbody></table>';
+  return h+'<div class="kb"><button type="button" class="kbtn" data-t="'+id+'" data-a="add">➕ Ligne</button><button type="button" class="kbtn x" data-t="'+id+'" data-a="del">🗑️ Ligne</button></div>';
+}
+function renderKpi(b){
+  var box=document.getElementById('kpiBody'); if(!box){ return; } b=b||KPIDEF;
+  if(b.date){ document.getElementById('kpiDate').value=b.date; }
+  document.getElementById('saBody').innerHTML=kTable('rbT1','Sécurité et Environnement',b.t1||KPIDEF.t1)+kTable('rbT2','Amélioration Continue',b.t2||KPIDEF.t2);
+  box.innerHTML=kTable('rbT3','KPI',b.t3||KPIDEF.t3,'#0047CC');
+  try{ applyEditMode(); }catch(e){}
+}
+function kGrab(id){ var o=[]; var trs=document.querySelectorAll('#'+id+' tr'); for(var i=0;i<trs.length;i++){ var cs=trs[i].querySelectorAll('.lcell'), r=[]; for(var j=0;j<cs.length;j++){ r.push(cs[j].textContent.trim()); } o.push(r); } return o; }
+function collectKpi(){ if(!document.getElementById('rbT1')){ return undefined; } return {date:document.getElementById('kpiDate').value,t1:kGrab('rbT1'),t2:kGrab('rbT2'),t3:kGrab('rbT3')}; }
+['kpiBody','saBody'].forEach(function(bid){ document.getElementById(bid).addEventListener('click',function(e){
+  var t=e.target; if(!t.getAttribute||!t.getAttribute('data-a')){ return; }
+  if(!isEditing){ showToastF('🔒 Unlock first'); return; }
+  var tb=document.getElementById(t.getAttribute('data-t'));
+  if(t.getAttribute('data-a')==='add'){ tb.insertAdjacentHTML('beforeend',kRow([],KPIHEAD[tb.id].length)); applyEditMode(); tb.lastChild.querySelector('.lcell').focus(); }
+  else if(tb.rows.length>0){ if(!confirm('Supprimer la dernière ligne ?')){ return; } tb.deleteRow(tb.rows.length-1); }
+  saveNowF(false);
+}); });
+renderKpi(KPIDEF);
+var FI={list:[{n:'HOAM25',date:'2026-12-20',prof:'154',tds:'-',ec:'-',ph:'-',t:'-',obs:'-',q:'-',geo:'Boubecrine Elid',photo:''}],i:0};
+var FIM={n:'fiN',prof:'fiP',tds:'fiTds',ec:'fiEc',ph:'fiPh2',t:'fiT',obs:'fiO',q:'fiQ',geo:'fiG'};
+function fiOpts(){ var o=''; FI.list.forEach(function(f,k){ o+='<option value="'+k+'"'+(k===FI.i?' selected':'')+'>'+kEsc(f.n||'(sans nom)')+'</option>'; }); document.getElementById('fiSel').innerHTML=o; }
+function fiShow(){
+  var f=FI.list[FI.i]; Object.keys(FIM).forEach(function(k){ document.getElementById(FIM[k]).textContent=f[k]; });
+  document.getElementById('fiD').value=f.date||''; var im=document.getElementById('fiImg'), v=document.getElementById('fiVid');
+  v.style.display='none'; try{ v.pause(); }catch(e){} im.style.display=f.photo?'':'none'; if(f.photo){ im.src=f.photo; } document.getElementById('fiPh').style.display=f.photo?'none':''; fiOpts();
+}
+function fiSync(){ var f=FI.list[FI.i]; if(!f){ return; } Object.keys(FIM).forEach(function(k){ f[k]=document.getElementById(FIM[k]).textContent.trim(); }); f.date=document.getElementById('fiD').value; }
+function collectFi(){ fiSync(); return {list:FI.list,i:FI.i}; }
+function loadFi(d){ if(d&&d.list&&d.list.length){ FI.list=d.list; FI.i=Math.min(d.i||0,d.list.length-1); } fiShow(); }
+function fiNeed(){ if(!isEditing){ showToastF('🔒 Unlock first'); return false; } return true; }
+function fiPick(id){ if(fiNeed()){ document.getElementById(id).click(); } }
+document.getElementById('fiSel').onchange=function(){ fiSync(); FI.i=parseInt(this.value,10)||0; fiShow(); };
+document.getElementById('fiN').addEventListener('input',function(){ var o=document.getElementById('fiSel').options[FI.i]; if(o){ o.textContent=this.textContent.trim()||'(sans nom)'; } });
+document.getElementById('fiA').onclick=function(){ if(!fiNeed()){ return; } fiSync(); var g=FI.list[FI.i]?FI.list[FI.i].geo:''; FI.list.push({n:'',date:new Date().toISOString().slice(0,10),prof:'',tds:'-',ec:'-',ph:'-',t:'-',obs:'-',q:'-',geo:g,photo:''}); FI.i=FI.list.length-1; fiShow(); applyEditMode(); saveNowF(false); };
+document.getElementById('fiDel').onclick=function(){ if(!fiNeed()){ return; } if(!confirm('Supprimer cette fiche ?')){ return; } FI.list.splice(FI.i,1); if(!FI.list.length){ FI.list.push({n:'',date:new Date().toISOString().slice(0,10),prof:'',tds:'-',ec:'-',ph:'-',t:'-',obs:'-',q:'-',geo:'',photo:''}); } FI.i=Math.max(0,FI.i-1); fiShow(); saveNowF(false); };
+document.getElementById('fiS').onclick=function(){ if(fiNeed()){ saveNowF(true); } };
+document.getElementById('fiRec').onclick=function(){ fiPick('fiInV'); };
+document.getElementById('fiPh').onclick=function(){ fiPick('fiInV'); };
+document.getElementById('fiPho').onclick=function(){ fiPick('fiInP'); };
+document.getElementById('fiPlay').onclick=function(){ var v=document.getElementById('fiVid'); if(v.style.display!=='none'&&v.src){ v.paused?v.play():v.pause(); } else { fiPick('fiInV'); } };
+document.getElementById('fiInV').onchange=function(){ var fl=this.files[0]; if(!fl){ return; } var v=document.getElementById('fiVid'); v.src=URL.createObjectURL(fl); v.style.display=''; document.getElementById('fiImg').style.display='none'; document.getElementById('fiPh').style.display='none'; showToastF('🎥 Vidéo affichée (non synchronisée)'); this.value=''; };
+document.getElementById('fiInP').onchange=function(){ var fl=this.files[0], inp=this; if(!fl){ return; } var r=new FileReader(); r.onload=function(){ var im=new Image(); im.onload=function(){ var sc=Math.min(1,720/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*sc); c.height=Math.round(im.height*sc); c.getContext('2d').drawImage(im,0,0,c.width,c.height); FI.list[FI.i].photo=c.toDataURL('image/jpeg',0.6); fiShow(); saveNowF(false); }; im.src=r.result; }; r.readAsDataURL(fl); inp.value=''; };
+fiShow();
+(function(){
+  var box=document.querySelector('.top-switch'); if(!box){return;}
+  var KEY='geolog_btn_order2';
+  function all(){ return Array.prototype.slice.call(box.querySelectorAll('button')); }
+  var DEFAULT=all().map(function(b){ return b.id; });
+  function applyOrder(arr){
+    var rest=all().filter(function(b){ return arr.indexOf(b.id)<0; });
+    arr.forEach(function(id){ var b=document.getElementById(id); if(b&&b.parentNode===box){ box.appendChild(b); } });
+    rest.forEach(function(b){ box.appendChild(b); });
+  }
+  try{ var sv=JSON.parse(localStorage.getItem(KEY)||'null'); if(sv&&sv.length){ if(sv.indexOf('pgBtn5')<0){ var k4=sv.indexOf('pgBtn4'); if(k4>=0){ sv.splice(k4+1,0,'pgBtn5'); } } applyOrder(sv); } }catch(e){}
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(all().map(function(b){ return b.id; }))); }catch(e){} }
+  var timer=null,drag=null,sx=0,sy=0,pid=null,suppress=false,pend=null,ptype='';
+  box.addEventListener('pointerdown',function(e){
+    var b=e.target.closest&&e.target.closest('button'); if(!b||(e.pointerType==='mouse'&&e.button!==0)){return;}
+    sx=e.clientX; sy=e.clientY; pid=e.pointerId; ptype=e.pointerType; clearTimeout(timer); pend=b;
+    function go(){ timer=null; pend=null; drag=b; b.classList.add('dragging'); try{ b.setPointerCapture(pid); }catch(_){} if(navigator.vibrate){ navigator.vibrate(15); } }
+    if(ptype==='mouse'){ timer=null; } else { timer=setTimeout(go,300); }
+    box._go=go;
+  });
+  box.addEventListener('pointermove',function(e){
+    if(!drag){ var mv=Math.abs(e.clientX-sx)>6||Math.abs(e.clientY-sy)>6; if(ptype==='mouse'&&pend&&mv){ box._go(); } else if(timer&&(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10)){ clearTimeout(timer); timer=null; pend=null; } if(!drag){ return; } }
+    e.preventDefault();
+    var els=document.elementsFromPoint(e.clientX,e.clientY), t=null;
+    for(var i=0;i<els.length;i++){ var c=els[i].closest&&els[i].closest('.top-switch button'); if(c&&c!==drag){ t=c; break; } }
+    if(t){ var r=t.getBoundingClientRect(); if(e.clientX<r.left+r.width/2){ box.insertBefore(drag,t); } else { box.insertBefore(drag,t.nextSibling); } }
+  });
+  function end(){ clearTimeout(timer); timer=null; pend=null; if(drag){ drag.classList.remove('dragging'); drag=null; suppress=true; setTimeout(function(){ suppress=false; },350); save(); } }
+  box.addEventListener('pointerup',end); box.addEventListener('pointercancel',end);
+  box.addEventListener('click',function(e){ if(suppress){ e.stopPropagation(); e.preventDefault(); } },true);
+  box.addEventListener('touchmove',function(e){ if(drag){ e.preventDefault(); } },{passive:false});
+  box.addEventListener('contextmenu',function(e){ e.preventDefault(); });
+  var rs=document.getElementById('navReset'); if(rs){ rs.onclick=function(){ applyOrder(DEFAULT); try{ localStorage.removeItem(KEY); }catch(e){} }; }
+})();
+loadAllF();
+</script>
+</body>
+</html>     
+ 
